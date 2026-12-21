@@ -240,3 +240,19 @@ Dates came in from a secondary exam newsletter (not named on the site) and were 
 | CHRIST | Confirmed; added | Selection I 11 to 13 Dec, final list on or before 21 Dec. Selection II: entrance-test programmes close 24 Mar, test 5 Apr, list by 21 Apr 2027 |
 
 For Madan to open in a browser: srmist.edu.in/srmjeee, ahduni.edu.in admission calendar, lawadmissions.jgu.edu.in (JGLS cycle dates).
+
+## Entrance exams table update (checked 21 Dec 2026)
+
+Dates came in from two issues of a secondary exam newsletter (14 and 21 Dec 2026, not named on the site). Each was re-read on the organiser's own page or notice before it went in. Rows the newsletters repeated without change (SLAT, NID DAT, NIFTEE, FLAME) were not re-read today and keep their 11 Dec check.
+
+| Row | Mark | What the official page states |
+|---|---|---|
+| CLAT 2027 | Added; confirmed | Result notice dated 18 Dec 2026. Counselling instructions (18 Dec), para 7: registration 6 PM 18 Dec to 10 PM 28 Dec; first list 7 Jan 2027, 10 AM; confirmation fee to 1 PM 15 Jan; second list 22 Jan (fee to 29 Jan); third list 5 Feb (fee to 12 Feb). Fee ₹30,000 General, ₹20,000 ST/SC/OBC/BC/EWS/PwD; confirmation fee ₹20,000. Read in a browser (the PDFs are images of text) |
+| AILET 2027 | Added; one changed | Result and final keys 17 Dec. Counselling notification (dated 17 Dec): registration 6 PM 18 Dec to 11 AM 28 Dec; first list 8 Jan 2027, 6 PM; ₹50,000 confirmation fee by 11 AM 15 Jan; balance by 30 Apr. The newsletter had the result as "around 17 December, not announced"; now confirmed |
+| IAT 2027 (new row) | Changed | The newsletter and several news sites say 7 June 2027. iiseradmission.in (home, /iat and /admissions) says Sunday, 6 June 2027; 7 June was the 2026 date. No time or application dates yet. A new "Science" field was added to the table for this row; IISc guide text updated |
+| COMEDK UGET 2027 (new row) | Confirmed | Notification dated 14 Dec 2026: Saturday 8 May 2027, computer-based, all India. Calendar and brochure "in due course" |
+| NMIMS NPAT 2027 (new row) | Confirmed; one changed; one unclear | 2027 handout: Phase 1 registration 30 Nov 2026 to 15 Feb 2027, admit card 26 Feb, tests 6 and 22 Mar. Phase 2 registration 16 Feb to 30 Apr 2027 (the newsletter said 30 March). 26 Mar 2027 sits beside the test and result rows and could be either: kept out of the dates and flagged in the row. NMIMS guide key dates and text updated |
+| Azim Premji UG 2027 (new row) | Confirmed | Admissions calendar: Round 1 apply by 24 Nov 2026, test 20 Dec, interviews 4 to 8 Jan 2027; Round 2 apply by 2 Apr, test 2 May, interviews 17 to 21 May 2027 |
+| Plaksha B.Tech 2027 (new row) | Confirmed | Domestic admissions page: deadlines 20 Dec 2026, 15 Feb, 24 Mar, 2 May and 6 Jun 2027; last admission date 31 Jul 2027; "subject to change" |
+| Shiv Nadar (SNUSAT 2027) | Confirmed; added | Phase 1: apply 31 Dec, book SNUSAT by 4 Jan, test 10 Jan, offers 30 Jan, fee by 9 Feb. Phase 2: 31 Jan, 3 Feb, 7 Feb, 24 Feb, 5 Mar. Phase 3: 31 Mar, 6 Apr, 11 Apr, 3 May, 12 May |
+| CHRIST | Confirmed; added | Selection process II: applications from 8 Dec 2026 (2 PM), entrance-test programmes close 24 Mar 2027 (5 PM), admit card 3 Apr, assessments 9 to 14 Apr |

@@ -26,6 +26,18 @@ key_dates:
     label: "NPAT 2026: registration closed (for reference)"
     note: "Registration 28 January to 26 May 2026; tests 10 February to 31 May; merit lists in early June"
     url: "https://npat.nmims.edu/"
+  - date: 2027-02-15
+    label: "NPAT 2027, Phase 1: last date to register"
+    note: "Registration opened 30 November 2026; admit card 26 February; tests from 6 March 2027"
+    url: "https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf"
+  - date: 2027-03-06
+    label: "NPAT 2027, Phase 1 tests begin"
+    note: "The handout lists 6 and 22 March"
+    url: "https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf"
+  - date: 2027-04-30
+    label: "NPAT 2027, Phase 2: last date to register"
+    note: "Phase 2 registration opens 16 February; tests in April and May 2027"
+    url: "https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf"
 glance:
   kind: deemed
   where: "Mumbai (main campus), plus seven other campuses incl. Bengaluru and Hyderabad"
@@ -85,7 +97,7 @@ NMIMS also takes SAT or ACT scores for its NPAT courses, on a separate merit lis
 
 - **NPAT 2026 (for reference):** registration 28 January to 26 May 2026, tests from 10 February to 31 May 2026, merit lists in the first week of June.
 - **Fee per attempt:** ₹2,000 for one school (faculty) chosen, up to ₹7,000 for six. It is not refunded.
-- **NPAT 2027:** the official site was titled for 2027 but still showed 2026 dates when this was checked. Expect registration to open early in 2027, and check npat.nmims.edu.
+- **NPAT 2027 (checked 21 December 2026):** NMIMS now runs two phases. Phase 1 registration opened on 30 November 2026 and closes on 15 February 2027; the admit card comes on 26 February and the tests begin on 6 March (the handout lists 6 and 22 March). Phase 2 registration runs from 16 February to 30 April 2027, with tests in April and May. The handout also shows 26 March 2027, and it is not clear whether that is a third test day or the Phase 1 result, so check your dashboard. Source: the [2027 admission handout](https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf).
 
 ## How much does it cost a year?
 

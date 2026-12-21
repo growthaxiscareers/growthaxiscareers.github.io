@@ -155,6 +155,68 @@
     ]
   },
   {
+    "id": "comedk-uget-2027",
+    "name": "COMEDK UGET 2027",
+    "org": "COMEDK, for Karnataka's private engineering colleges",
+    "stream": "engineering",
+    "for": "B.E./B.Tech at more than 150 private engineering colleges in Karnataka",
+    "dates": [
+      { "date": "2027-05-08", "label": "Exam (Saturday, computer-based, all over India)", "url": "https://www.comedk.org/uploads/Notification-of-UG-Entrance-Test-Date.pdf" }
+    ],
+    "not_yet": ["Registration dates and the information brochure: \"in due course\""],
+    "status": "tba",
+    "how": "Registration has not opened. COMEDK will put the calendar and the brochure on comedk.org",
+    "summary": "One test for private engineering colleges across Karnataka, followed by COMEDK's own online counselling.",
+    "url": "https://www.comedk.org/",
+    "checked": "2026-12-21",
+    "sources": [
+      { "label": "Notification, COMEDK UGET 2027 for Engineering Courses, 14 December 2026", "url": "https://www.comedk.org/uploads/Notification-of-UG-Entrance-Test-Date.pdf", "publisher": "COMEDK", "year": "2026" }
+    ]
+  },
+  {
+    "id": "plaksha-btech-2027",
+    "name": "Plaksha University B.Tech 2027",
+    "org": "Plaksha University, Mohali",
+    "stream": "engineering",
+    "for": "Four-year B.Tech in computer science and AI, robotics, data science and economics, and biological systems engineering",
+    "dates": [
+      { "date": "2026-12-20", "label": "Round 1, last date to apply", "note": "Decisions 23 December and 6 January" },
+      { "date": "2027-02-15", "label": "Round 2, last date to apply", "note": "Opened 21 December; decisions 20 January and 10 March" },
+      { "date": "2027-03-24", "label": "Round 3, last date to apply", "note": "Decisions 31 March and 14 April" },
+      { "date": "2027-05-02", "label": "Round 4, last date to apply", "note": "Decisions 28 April and 12 May" },
+      { "date": "2027-06-06", "label": "Round 5, last date to apply", "note": "Last date of admission for all rounds is 31 July" }
+    ],
+    "not_yet": [],
+    "status": "open",
+    "how": "Apply on plaksha.edu.in with SAT, ACT, JEE Main or Class 12 board scores, then an interview. You can submit only one application in a cycle",
+    "summary": "Five rounds; Round 2 is open now. Plaksha says the dates can change with exam schedules.",
+    "url": "https://plaksha.edu.in/admissions/undergraduate/domestic",
+    "checked": "2026-12-21",
+    "sources": [
+      { "label": "Domestic student admissions: undergraduate (important dates and timelines)", "url": "https://plaksha.edu.in/admissions/undergraduate/domestic", "publisher": "Plaksha University", "year": "2026" }
+    ]
+  },
+  {
+    "id": "iat-2027",
+    "name": "IISER Aptitude Test (IAT) 2027",
+    "org": "The IISERs (Indian Institutes of Science Education and Research)",
+    "stream": "science",
+    "for": "Five-year BS-MS, four-year BS and B.Tech at the seven IISERs; also one of the two routes to the IISc BS (Research)",
+    "dates": [
+      { "date": "2027-06-06", "label": "Exam (Sunday, computer-based)", "note": "60 questions across Biology, Chemistry, Mathematics and Physics", "url": "https://www.iiseradmission.in/iat" }
+    ],
+    "not_yet": ["Application dates, exam time, answer key and counselling: \"will be updated soon\""],
+    "status": "tba",
+    "how": "The form has not opened; last year it opened in March. Apply on iiseradmission.in",
+    "summary": "The science entrance for the seven IISERs. Some sites give 7 June, which was the 2026 date; the IISER site says Sunday, 6 June 2027.",
+    "url": "https://www.iiseradmission.in/",
+    "checked": "2026-12-21",
+    "sources": [
+      { "label": "IISER Aptitude Test (IAT 2027)", "url": "https://www.iiseradmission.in/iat", "publisher": "IISER Admissions", "year": "2026" },
+      { "label": "Admission process", "url": "https://www.iiseradmission.in/admissions", "publisher": "IISER Admissions", "year": "2026" }
+    ]
+  },
+  {
     "id": "clat-2027",
     "name": "CLAT 2027 (UG)",
     "org": "Consortium of National Law Universities",
@@ -162,17 +224,26 @@
     "for": "Five-year integrated law degrees (BA LLB and others) at the National Law Universities, except NLU Delhi",
     "dates": [
       { "date": "2026-12-06", "label": "Exam held (offline, 2 to 4 PM)", "url": "https://consortiumofnlus.ac.in/clat-2027/notifications/Press_Release_CLAT_2027.pdf" },
-      { "date": "2026-12-09", "label": "Provisional answer key; objections until 10 AM on 11 December", "url": "https://consortiumofnlus.ac.in/clat-2027/" }
+      { "date": "2026-12-09", "label": "Provisional answer key; objections until 10 AM on 11 December", "url": "https://consortiumofnlus.ac.in/clat-2027/" },
+      { "date": "2026-12-18", "label": "Result declared; scorecards on the CLAT portal", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_1b93d243121a4e66bb9ea48c4837613f_99823.pdf" },
+      { "date": "2026-12-18", "label": "Counselling registration opens (6 PM)", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_d0203faa29c94886bf9007a352704a58_39385.pdf" },
+      { "date": "2026-12-28", "label": "Counselling registration and fee, last date (10 PM)", "note": "Fee ₹30,000 General; ₹20,000 for ST, SC, OBC, BC, EWS and PwD; refundable under the rules. Give at least 15 NLU preferences", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_d0203faa29c94886bf9007a352704a58_39385.pdf" },
+      { "date": "2027-01-07", "label": "First allotment list (10 AM)", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_d0203faa29c94886bf9007a352704a58_39385.pdf" },
+      { "date": "2027-01-15", "label": "First list, confirmation fee to freeze or float a seat (by 1 PM)", "note": "Confirmation fee ₹20,000, not refundable", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_d0203faa29c94886bf9007a352704a58_39385.pdf" },
+      { "date": "2027-01-22", "label": "Second allotment list (10 AM)", "note": "Confirmation fee by 1 PM on 29 January", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_d0203faa29c94886bf9007a352704a58_39385.pdf" },
+      { "date": "2027-02-05", "label": "Third allotment list (10 AM)", "note": "Confirmation fee by 1 PM on 12 February", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_d0203faa29c94886bf9007a352704a58_39385.pdf" }
     ],
-    "not_yet": ["Final answer key, result and counselling: not announced yet"],
+    "not_yet": ["Fourth and fifth rounds: see the counselling calendar in the Consortium's notice"],
     "status": "closed",
-    "how": "Applications have closed. Watch consortiumofnlus.ac.in for the result and register for counselling there",
-    "summary": "The common law entrance for the NLUs. The exam is over; the result and counselling come next.",
+    "how": "Only invited candidates can register. Log in on consortiumofnlus.ac.in, update your NLU preferences and pay the counselling fee by 10 PM on 28 December",
+    "summary": "The common law entrance for the NLUs. The result came on 18 December; counselling registration is open until 28 December.",
     "url": "https://consortiumofnlus.ac.in/clat-2027/",
-    "checked": "2026-12-11",
+    "checked": "2026-12-21",
     "sources": [
       { "label": "CLAT 2027 press release, 22 July 2026", "url": "https://consortiumofnlus.ac.in/clat-2027/notifications/Press_Release_CLAT_2027.pdf", "publisher": "Consortium of National Law Universities", "year": "2026" },
-      { "label": "CLAT 2027 notifications (provisional answer key notice, 6 December 2026)", "url": "https://consortiumofnlus.ac.in/clat-2027/", "publisher": "Consortium of National Law Universities", "year": "2026" }
+      { "label": "CLAT 2027 notifications (provisional answer key notice, 6 December 2026)", "url": "https://consortiumofnlus.ac.in/clat-2027/", "publisher": "Consortium of National Law Universities", "year": "2026" },
+      { "label": "Notification: Declaration of Results of CLAT 2027, 18 December 2026", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_1b93d243121a4e66bb9ea48c4837613f_99823.pdf", "publisher": "Consortium of National Law Universities", "year": "2026" },
+      { "label": "Instructions for the Admissions Counselling Process, 18 December 2026 (calendar in para 7)", "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_d0203faa29c94886bf9007a352704a58_39385.pdf", "publisher": "Consortium of National Law Universities", "year": "2026" }
     ]
   },
   {
@@ -183,17 +254,24 @@
     "for": "BA LLB (Hons.) at NLU Delhi (110 seats plus 10 for foreign nationals)",
     "dates": [
       { "date": "2026-12-13", "label": "Exam (offline, OMR sheet, 2 to 4 PM)", "note": "Report by 1:30 PM; no entry after 2:15 PM. 0.25 marks deducted for a wrong answer", "url": "https://nationallawuniversitydelhi.in/notification/AILET_2027_Admit_Card_Notification.pdf" },
+      { "date": "2026-12-17", "label": "Result and final answer keys", "url": "https://nationallawuniversitydelhi.in/notification/Announcement%20of%20AILET%202027%20Result.pdf" },
+      { "date": "2026-12-18", "label": "Counselling registration opens for invited candidates (6 PM)", "url": "https://nationallawuniversitydelhi.in/notification/Counselling_Notification_B.A.LL.B.(Hons_2027).pdf" },
+      { "date": "2026-12-28", "label": "Counselling registration and fee, last date (11 AM)", "note": "Fee ₹30,000 General; ₹20,000 for ST, SC, OBC, EWS and PwD. NLU Delhi invites about three times the number of seats in each category", "url": "https://nationallawuniversitydelhi.in/notification/Counselling_Notification_B.A.LL.B.(Hons_2027).pdf" },
+      { "date": "2027-01-08", "label": "First list of provisionally selected candidates (6 PM)", "url": "https://nationallawuniversitydelhi.in/notification/Counselling_Notification_B.A.LL.B.(Hons_2027).pdf" },
+      { "date": "2027-01-15", "label": "First list, confirmation fee of ₹50,000 (by 11 AM)", "note": "The balance fee is due by 30 April 2027", "url": "https://nationallawuniversitydelhi.in/notification/Counselling_Notification_B.A.LL.B.(Hons_2027).pdf" },
       { "date": "2027-04-30", "label": "Foreign national and OCI/PIO applicants, last date", "url": "https://nationallawuniversitydelhi.in/notification/Admision%20Notice_AILET%202027.pdf" }
     ],
-    "not_yet": ["Answer key and result: not announced yet"],
+    "not_yet": ["Later merit lists: issued as seats fall vacant"],
     "status": "closed",
-    "how": "Applications closed on 13 November. Admit cards are on the AILET portal until 1:30 PM on exam day",
-    "summary": "NLU Delhi's own law entrance; it does not take CLAT scores.",
+    "how": "Scorecards are in your AILET account. If you are invited, register for online counselling and pay the fee by 11 AM on 28 December",
+    "summary": "NLU Delhi's own law entrance; it does not take CLAT scores. The result came on 17 December and counselling is under way.",
     "url": "https://nationallawuniversitydelhi.in/",
-    "checked": "2026-12-11",
+    "checked": "2026-12-21",
     "sources": [
       { "label": "AILET 2027 admit card notification, 23 November 2026", "url": "https://nationallawuniversitydelhi.in/notification/AILET_2027_Admit_Card_Notification.pdf", "publisher": "National Law University Delhi", "year": "2026" },
-      { "label": "Admission Notice, AILET 2027", "url": "https://nationallawuniversitydelhi.in/notification/Admision%20Notice_AILET%202027.pdf", "publisher": "National Law University Delhi", "year": "2026" }
+      { "label": "Admission Notice, AILET 2027", "url": "https://nationallawuniversitydelhi.in/notification/Admision%20Notice_AILET%202027.pdf", "publisher": "National Law University Delhi", "year": "2026" },
+      { "label": "Declaration of AILET 2027 Result, 17 December 2026", "url": "https://nationallawuniversitydelhi.in/notification/Announcement%20of%20AILET%202027%20Result.pdf", "publisher": "National Law University Delhi", "year": "2026" },
+      { "label": "Counselling Notification: B.A.LL.B.(Hons.) Programme, 17 December 2026", "url": "https://nationallawuniversitydelhi.in/notification/Counselling_Notification_B.A.LL.B.(Hons_2027).pdf", "publisher": "National Law University Delhi", "year": "2026" }
     ]
   },
   {
@@ -373,6 +451,31 @@
     ]
   },
   {
+    "id": "npat-2027",
+    "name": "NMIMS NPAT 2027",
+    "org": "SVKM's NMIMS (Deemed to be University)",
+    "stream": "management",
+    "for": "BBA, B.Com, B.Sc Finance, B.Sc Economics, liberal arts and related degrees at NMIMS campuses",
+    "dates": [
+      { "date": "2026-11-30", "label": "Phase 1, registration opened" },
+      { "date": "2027-02-15", "label": "Phase 1, last date to register" },
+      { "date": "2027-02-26", "label": "Phase 1, admit card on your dashboard" },
+      { "date": "2027-03-06", "label": "Phase 1 tests begin (6 and 22 March are listed)", "note": "Computer-based, at test centres" },
+      { "date": "2027-04-30", "label": "Phase 2, last date to register", "note": "Phase 2 registration opens on 16 February; tests in April and May" }
+    ],
+    "not_yet": ["26 March 2027 is also in the handout; it is not clear if it is a third test day or the Phase 1 result. Check your dashboard"],
+    "status": "open",
+    "how": "Register on nmims.edu (\"Apply Now\") and choose NPAT. The same handout covers NCET (engineering), NLAT (law) and MST",
+    "summary": "NMIMS's own test for its business, commerce, economics and liberal arts degrees. Two phases; Phase 1 is open now.",
+    "url": "https://npat.nmims.edu/",
+    "post": "/universities/nmims-mumbai/",
+    "checked": "2026-12-21",
+    "sources": [
+      { "label": "NMIMS Entrance Tests for UG Admissions 2027-28 (NPAT, NCET, MST, NLAT handout)", "url": "https://nmims.edu/docs/2027/NPAT_NCET_MST_NLAT-2027.pdf", "publisher": "SVKM's NMIMS", "year": "2026" },
+      { "label": "NMIMS-CET (NCET) 2027 UG admissions information", "url": "https://ncet.nmims.edu/doc/NMIMS-CET-(NCET)-2027-UG-Admissions-Information.pdf", "publisher": "SVKM's NMIMS", "year": "2026" }
+    ]
+  },
+  {
     "id": "ashoka-ug-2027",
     "name": "Ashoka University UG 2027",
     "org": "Ashoka University, Sonipat",
@@ -425,9 +528,9 @@
     "stream": "liberal-arts",
     "for": "B.Tech, B.Sc, BA, BMS and B.Des",
     "dates": [
-      { "date": "2026-12-31", "label": "Early Round phase 1, last date to apply", "note": "SNUSAT 10 January; result 30 January" },
-      { "date": "2027-01-31", "label": "Phase 2, last date to apply", "note": "SNUSAT 7 February; result 24 February" },
-      { "date": "2027-03-31", "label": "Phase 3, last date to apply", "note": "SNUSAT 11 April; result 3 May" }
+      { "date": "2026-12-31", "label": "Early Round phase 1, last date to apply", "note": "Book your SNUSAT slot by 4 January; test 10 January; offers 30 January; fee by 9 February" },
+      { "date": "2027-01-31", "label": "Phase 2, last date to apply", "note": "Book your SNUSAT slot by 3 February; test 7 February; offers 24 February; fee by 5 March" },
+      { "date": "2027-03-31", "label": "Phase 3, last date to apply", "note": "Book your SNUSAT slot by 6 April; test 11 April; offers 3 May; fee by 12 May" }
     ],
     "not_yet": [],
     "status": "open",
@@ -435,7 +538,7 @@
     "summary": "Three phases; the first closes on 31 December.",
     "url": "https://snuadmissions.com/admission_info_2027.php",
     "post": "/universities/shiv-nadar-university/",
-    "checked": "2026-12-11",
+    "checked": "2026-12-21",
     "sources": [
       { "label": "Admission info 2027", "url": "https://snuadmissions.com/admission_info_2027.php", "publisher": "Shiv Nadar University", "year": "2026" }
     ]
@@ -447,10 +550,11 @@
     "stream": "liberal-arts",
     "for": "BBA, BCom, BA, BSc, law and other undergraduate programmes",
     "dates": [
+      { "date": "2026-12-08", "label": "Selection process II, applications opened (2 PM)" },
       { "date": "2026-12-11", "label": "Selection process I, skill assessment and interviews (11 to 13 December)" },
       { "date": "2026-12-21", "label": "Selection process I, final list (on or before)" },
       { "date": "2027-03-24", "label": "Selection process II, last date for entrance-test programmes (5 PM)" },
-      { "date": "2027-04-05", "label": "Selection process II, entrance test" },
+      { "date": "2027-04-05", "label": "Selection process II, entrance test", "note": "Admit card 3 April (11 PM); skill assessment, micro presentation and interviews 9 to 14 April" },
       { "date": "2027-04-21", "label": "Selection process II, final list (on or before)" }
     ],
     "not_yet": [],
@@ -459,9 +563,34 @@
     "summary": "Two selection rounds; the April round is open now.",
     "url": "https://christuniversity.in/admission/ugpg-selection-process-dates-2027",
     "post": "/universities/christ-university/",
-    "checked": "2026-12-11",
+    "checked": "2026-12-21",
     "sources": [
       { "label": "UG and PG selection process dates 2027", "url": "https://christuniversity.in/admission/ugpg-selection-process-dates-2027", "publisher": "CHRIST (Deemed to be University)", "year": "2026" }
+    ]
+  },
+  {
+    "id": "azim-premji-ug-2027",
+    "name": "Azim Premji University UG 2027",
+    "org": "Azim Premji University, Bengaluru",
+    "stream": "liberal-arts",
+    "for": "Four-year BA and BSc Honours degrees",
+    "dates": [
+      { "date": "2026-11-24", "label": "Round 1, last date to apply" },
+      { "date": "2026-12-20", "label": "Round 1, National Entrance Test" },
+      { "date": "2027-01-04", "label": "Round 1, interviews (4 to 8 January)" },
+      { "date": "2027-04-02", "label": "Round 2, last date to apply" },
+      { "date": "2027-05-02", "label": "Round 2, National Entrance Test", "note": "Taken from home with a webcam (proctored)" },
+      { "date": "2027-05-17", "label": "Round 2, interviews (17 to 21 May)" }
+    ],
+    "not_yet": ["Window to upload CUET, JEE, SAT, IISER, NEET, NEST or KCET scores: \"around May/June 2027\""],
+    "status": "open",
+    "how": "Apply on azimpremjiuniversity.edu.in, then take the university's own entrance test or send an accepted external score, then an interview",
+    "summary": "Two rounds; Round 2 is open until 2 April. Classes begin in August 2027.",
+    "url": "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar",
+    "checked": "2026-12-21",
+    "sources": [
+      { "label": "UG admissions calendar", "url": "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar", "publisher": "Azim Premji University", "year": "2026" },
+      { "label": "Undergraduate application and selection process", "url": "https://azimpremjiuniversity.edu.in/undergraduate/application-process-and-timelines", "publisher": "Azim Premji University", "year": "2026" }
     ]
   },
   {

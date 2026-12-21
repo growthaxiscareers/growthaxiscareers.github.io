@@ -11,6 +11,7 @@ const dateString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const streamLabel = {
   engineering: 'Engineering',
+  science: 'Science',
   law: 'Law',
   design: 'Design',
   management: 'Management',
