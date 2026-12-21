@@ -1,6 +1,6 @@
-# Future Pathways: build and deploy to GitHub Pages (PRD 5, 5.3).
+# Growth Axis Careers: build and deploy to GitHub Pages (PRD 5, 5.3).
 #
-# This workflow is "switched off" until the repo is pushed to the `futurepathways`
+# This workflow is "switched off" until the repo is pushed to the `growthaxiscareers`
 # organisation on GitHub. The first push to `main` after that deploys the site.
 # Before the first deploy: Settings > Pages > Source = "GitHub Actions".
 

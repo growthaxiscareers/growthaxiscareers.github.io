@@ -1,7 +1,7 @@
 // Site-wide values. The live URL and base path live in astro.config.mjs (PRD 5.1).
 
 export const site = {
-  name: 'Future Pathways',
+  name: 'Growth Axis Careers',
   tagline: 'Careers, courses, countries and opportunities, explained simply for students and parents in India.',
   ownerName: 'Madan Kumar PC',
   ownerTitle: 'career counsellor',
@@ -15,13 +15,13 @@ export const site = {
   // When on, set this to the GoatCounter site code, e.g. 'futurepathways'.
   goatCounterCode: 'futurepathways',
   // Home page title for search results and AI tools (16 Nov 2026).
-  homeTitle: 'Future Pathways: Career and University Guides for India',
+  homeTitle: 'Growth Axis Careers: Career and University Guides for India',
   // Search Console / Bing Webmaster verification codes: paste only the content="..." value.
   googleVerification: '',
   bingVerification: '',
   // Part B, PRD-ShortLinks-and-Support (16 Dec 2026). Both are public values, safe in the repo; never put a key secret here.
   // Razorpay Payment Button ID ("pl_..."), from a live-mode button where the payer chooses the amount. Empty = placeholder.
-  razorpayButtonId: 'pl_UCzMKMGRDMMYBn', // live Donations-type button 'Support Future Pathways' (Madan, 17 Dec 2026)
+  razorpayButtonId: 'pl_UCzMKMGRDMMYBn', // live Donations-type button 'Support Growth Axis Careers' (Madan, 17 Dec 2026)
   // Web3Forms access key for the "Share an update" form (public by design). Empty = the form shows "not active yet".
   web3formsKey: '00102c06-02e5-498f-a8df-92f5e91b1403', // same key as the portfolio contact form (Madan, 16 Dec 2026)
 } as const;

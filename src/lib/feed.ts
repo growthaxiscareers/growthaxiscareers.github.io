@@ -19,7 +19,7 @@ export function feedResponse(
   posts: Post[],
   opts: { title: string; description: string; selfPath: string; homePath: string },
 ) {
-  const siteUrl = context.site ?? new URL('https://futurepathways.github.io');
+  const siteUrl = context.site ?? new URL('https://growthaxiscareers.github.io');
   const self = new URL(opts.selfPath, siteUrl).href;
   return rss({
     title: opts.title,

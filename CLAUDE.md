@@ -1,8 +1,10 @@
-# CLAUDE.md — Future Pathways
+# CLAUDE.md — Growth Axis Careers
 
-Future Pathways (https://futurepathways.github.io) is Madan Kumar PC's own guidance site for school students and parents in India. The source of truth is `Future_Pathways_PRD_v2.0.md`, kept one folder above this repository and not committed. This file carries the rules that travel with the code.
+Growth Axis Careers (https://growthaxiscareers.github.io) is Madan Kumar PC's own guidance site for school students and parents in India. The source of truth is `Future_Pathways_PRD_v2.0.md`, kept one folder above this repository and not committed. This file carries the rules that travel with the code.
 
 ## Project notes
+
+- Renamed 21 Dec 2026 (FPC-239): formerly **Future Pathways** at futurepathways.github.io; now **Growth Axis Careers** at https://growthaxiscareers.github.io (GitHub organisation `growthaxiscareers`). A separate `futurepathways` organisation hosts only a forwarding site so old links keep working. Madan's job titles keep the old name ("Future Pathways Head", "Future Pathways counselling"); so do the ISP "Future Pathways" webinar names quoted in posts, the GoatCounter code `futurepathways`, the PRD file name and past reports.
 
 - Astro 7 static site, no framework islands. Plain `.astro` components, vanilla TypeScript in `<script>` tags. Markdown uses Astro's default processor (no rehype plugins).
 - Scripts: `npm run dev` (drafts visible with a banner), `npm run build` (what GitHub Actions runs; drafts hidden), `npm run build:drafts` then `npm run preview` (review drafts as a built site), `npm run check` (types), `npm run images` (preview images), `npm run cms` (regenerate `.pages.yml`), `python scripts/make-templates.py` (Word templates).

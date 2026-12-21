@@ -36,11 +36,11 @@ export const GET: APIRoute = async ({ props, site }) => {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Future Pathways//Madan Kumar PC//EN',
+    'PRODID:-//Growth Axis Careers//Madan Kumar PC//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${post.slug}-${date}@futurepathways.github.io`,
+    `UID:${post.slug}-${date}@growthaxiscareers.github.io`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${date}`,
     `DTEND;VALUE=DATE:${nextStr}`,

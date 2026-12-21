@@ -1,13 +1,13 @@
 # Publishing guide
 
-How posts get onto Future Pathways (https://futurepathways.github.io). Written for Madan Kumar PC, who runs the site, and for any collaborator he gives access to. No code, no Git: Pages CMS saves straight to the website's files, and the site rebuilds itself within about two minutes of every save.
+How posts get onto Growth Axis Careers (https://growthaxiscareers.github.io). Written for Madan Kumar PC, who runs the site, and for any collaborator he gives access to. No code, no Git: Pages CMS saves straight to the website's files, and the site rebuilds itself within about two minutes of every save.
 
 > **Rule for every post, even a draft:** never put private information in it. No student names, phone numbers, fees paid by a family, or internal notes. The website's files are public.
 
 ## 1. One-time setup
 
-1. Go to https://app.pagescms.org, sign in with GitHub, choose the repository **futurepathways/futurepathways.github.io**, and when GitHub asks, install the Pages CMS app on that repository.
-2. To let a collaborator publish: invite their GitHub account to the **futurepathways** organisation with the **Member** role, give them **Write** access on the repository, and they sign in to Pages CMS with their own account.
+1. Go to https://app.pagescms.org, sign in with GitHub, choose the repository **growthaxiscareers/growthaxiscareers.github.io**, and when GitHub asks, install the Pages CMS app on that repository.
+2. To let a collaborator publish: invite their GitHub account to the **growthaxiscareers** organisation with the **Member** role, give them **Write** access on the repository, and they sign in to Pages CMS with their own account.
 
 [Screenshot: Pages CMS home after signing in]
 

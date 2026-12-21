@@ -50,8 +50,8 @@ const kinds = [
         data-active={key ? 'yes' : 'no'}
       >
         <input type="hidden" name="access_key" value={key || 'NOT-SET'} />
-        <input type="hidden" name="subject" value="[FP update] New reader update" data-subject />
-        <input type="hidden" name="from_name" value="Future Pathways: Share an update" />
+        <input type="hidden" name="subject" value="[GAC update] New reader update" data-subject />
+        <input type="hidden" name="from_name" value="Growth Axis Careers: Share an update" />
         <input type="hidden" name="redirect" value={new URL('/share/?sent=1', Astro.site).toString()} />
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
@@ -203,7 +203,7 @@ const kinds = [
     const data = new FormData(form);
     const what = String(data.get('What') || 'Update');
     const name = String(data.get('Name of the opportunity') || '').trim();
-    data.set('subject', `[FP update] ${what}: ${name}`.slice(0, 200));
+    data.set('subject', `[GAC update] ${what}: ${name}`.slice(0, 200));
     data.set('Credit', credit.checked ? `yes, show as "${creditName.value.trim()}"` : 'no');
     if (!credit.checked) data.delete('Name to show');
     data.delete('redirect');

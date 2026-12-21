@@ -1,8 +1,8 @@
-# Future Pathways
+# Growth Axis Careers
 
 A free, read-only website where students and parents in India find clear guides on careers, courses, countries, universities and opportunities. Built and run by Madan Kumar PC, career counsellor.
 
-Live address (once deployed): https://futurepathways.github.io
+Live address (once deployed): https://growthaxiscareers.github.io
 
 ## Run it on your laptop
 

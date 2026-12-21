@@ -6,7 +6,7 @@ import rehypeSections from './src/lib/rehype-sections.mjs';
 // The live address and base path live ONLY here (PRD Section 5.1).
 // If the GitHub organisation name changes, change `site` here and the repo name on GitHub.
 export default defineConfig({
-  site: 'https://futurepathways.github.io',
+  site: 'https://growthaxiscareers.github.io',
   base: '/',
   trailingSlash: 'always',
   build: {

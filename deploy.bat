@@ -2,7 +2,7 @@
 setlocal EnableDelayedExpansion
 
 :: ============================================================
-::  deploy.bat - publish futurepathways.github.io (17 Dec 2026)
+::  deploy.bat - publish growthaxiscareers.github.io (17 Dec 2026)
 ::  GitHub Actions (.github/workflows/deploy.yml) builds and publishes
 ::  on every push to main, so this script never uploads dist itself.
 ::  It never force-pushes and never resets main to this computer's copy.
@@ -10,7 +10,7 @@ setlocal EnableDelayedExpansion
 
 cd /d "%~dp0"
 echo.
-echo  Future Pathways: publish
+echo  Growth Axis Careers: publish
 echo  ------------------------
 echo.
 
@@ -71,7 +71,7 @@ if errorlevel 1 (
 )
 echo.
 echo  [OK] Pushed. GitHub Actions will put it live in about two minutes.
-echo       https://futurepathways.github.io
+echo       https://growthaxiscareers.github.io
 pause
 exit /b 0
 

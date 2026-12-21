@@ -14,7 +14,7 @@ countries: [india]
 parent_summary: "A new page on this site maps 26 modern careers to the school subjects a child must keep, the usual Indian degrees and the entrance exams. The most important message: dropping Mathematics after Grade 10 closes most routes into engineering, data, AI, finance and consulting. Free to use; the exam dates below are the ones confirmed so far for 2027. A question to ask your child's counsellor: which three roles should we look at before Subject Choices Day?"
 official_links:
   - label: "Career Roadmaps tool on this site"
-    url: "https://futurepathways.github.io/roadmaps/"
+    url: "https://growthaxiscareers.github.io/roadmaps/"
   - label: "UCEED 2027 (IIT Bombay)"
     url: "https://www.uceed.iitb.ac.in/"
   - label: "NID DAT 2027 admissions"

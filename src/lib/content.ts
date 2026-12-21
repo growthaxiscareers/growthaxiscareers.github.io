@@ -253,7 +253,7 @@ export async function getAllPosts(): Promise<Post[]> {
     const unreviewed = cache.filter((p) => p.status === 'published' && !p.reviewedBy);
     if (unreviewed.length) {
       console.warn(
-        `\n[Future Pathways] ${unreviewed.length} published post(s) have no reviewer (reviewed_by is empty):\n` +
+        `\n[Growth Axis Careers] ${unreviewed.length} published post(s) have no reviewer (reviewed_by is empty):\n` +
           unreviewed.map((p) => `  - ${p.title} (${p.path})`).join('\n') +
           '\n',
       );

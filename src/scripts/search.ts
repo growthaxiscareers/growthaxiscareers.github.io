@@ -51,7 +51,7 @@ async function run() {
     if (q) p.set('q', q);
     else p.delete('q');
     if (push) history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
-    document.title = (q ? `Search: ${q} | ` : 'Search | ') + 'Future Pathways';
+    document.title = (q ? `Search: ${q} | ` : 'Search | ') + 'Growth Axis Careers';
 
     if (!q) {
       api()?.setMatches(null);

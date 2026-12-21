@@ -215,7 +215,7 @@ def make(key, label, sections):
     # header: navy wordmark, gold rule
     section = doc.sections[0]
     hp = section.header.paragraphs[0]
-    run(hp, "Future Pathways", bold=True, size=14, color=NAVY, font='Georgia')
+    run(hp, "Growth Axis Careers", bold=True, size=14, color=NAVY, font='Georgia')
     run(hp, f"   ·   Post draft template: {label}", size=10, color=GREY)
     rule = section.header.add_paragraph()
     pPr = rule._p.get_or_add_pPr()
@@ -228,7 +228,7 @@ def make(key, label, sections):
     pPr.append(pbdr)
     fp = section.footer.paragraphs[0]
     fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run(fp, "Future Pathways, by Madan Kumar PC  ·  pcmadankumar@gmail.com  ·  "
+    run(fp, "Growth Axis Careers, by Madan Kumar PC  ·  pcmadankumar@gmail.com  ·  "
             "When the draft is ready, send it to Madan.", size=9, color=GREY)
 
     # title block

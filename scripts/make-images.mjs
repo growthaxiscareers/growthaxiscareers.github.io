@@ -51,7 +51,7 @@ function svg({ name, accent }) {
   </g>
   <text x="80" y="150" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="24" letter-spacing="5" fill="${accent}">CAREER GUIDANCE · INDIA</text>
   <rect x="80" y="178" width="64" height="3" rx="1.5" fill="${accent}"/>
-  <text x="80" y="300" font-family="'Segoe UI Semibold', 'Segoe UI', Arial, 'DejaVu Sans', sans-serif" font-size="84" font-weight="700" fill="#F5F8FF" letter-spacing="-2">Future Pathways</text>
+  <text x="80" y="300" font-family="'Segoe UI Semibold', 'Segoe UI', Arial, 'DejaVu Sans', sans-serif" font-size="84" font-weight="700" fill="#F5F8FF" letter-spacing="-2">Growth Axis Careers</text>
   <text x="80" y="390" font-family="'Segoe UI', Arial, 'DejaVu Sans', sans-serif" font-size="46" font-weight="600" fill="url(#t)">${esc(name)}</text>
   <text x="80" y="550" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="24" letter-spacing="3" fill="#9CABC7">BY MADAN KUMAR PC · CAREER COUNSELLOR</text>
 </svg>`;

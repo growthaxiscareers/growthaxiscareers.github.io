@@ -4,4 +4,4 @@ Disallow: /review/
 Disallow: /search/
 Disallow: /saved/
 
-Sitemap: https://futurepathways.github.io/sitemap-index.xml
+Sitemap: https://growthaxiscareers.github.io/sitemap-index.xml
