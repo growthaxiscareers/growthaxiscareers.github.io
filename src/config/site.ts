@@ -17,7 +17,7 @@ export const site = {
   // Home page title for search results and AI tools (16 Nov 2026).
   homeTitle: 'Growth Axis Careers: Career and University Guides for India',
   // Search Console / Bing Webmaster verification codes: paste only the content="..." value.
-  googleVerification: '',
+  googleVerification: 'CkhIvHQiwvfybTPuHpEAg6DX5Ofo2TZp2kCGlo9l9nY',
   bingVerification: '',
   // Part B, PRD-ShortLinks-and-Support (16 Dec 2026). Both are public values, safe in the repo; never put a key secret here.
   // Razorpay Payment Button ID ("pl_..."), from a live-mode button where the payer chooses the amount. Empty = placeholder.
