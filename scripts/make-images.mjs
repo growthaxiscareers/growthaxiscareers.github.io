@@ -32,22 +32,21 @@ function svg({ name, accent }) {
   <defs>
     <radialGradient id="g1" cx="0.05" cy="0" r="0.8"><stop offset="0" stop-color="#38BDF8" stop-opacity="0.28"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></radialGradient>
     <radialGradient id="g2" cx="1" cy="0.1" r="0.7"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.3"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5EE7FF"/><stop offset="0.5" stop-color="#818CF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
+    <linearGradient id="t" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5EE7FF"/><stop offset="0.5" stop-color="#818CF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
     <radialGradient id="core" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${accent}" stop-opacity="0.75"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="${W}" height="${H}" fill="#050912"/>
   <g stroke="#7896DC" stroke-opacity="0.08" stroke-width="1">${grid.join('')}</g>
   <rect width="${W}" height="${H}" fill="url(#g1)"/>
   <rect width="${W}" height="${H}" fill="url(#g2)"/>
-  <g transform="translate(960 300)" fill="none" stroke="url(#t)">
-    <circle r="78" fill="url(#core)" stroke="none"/>
-    <circle r="110" stroke-opacity="0.5" stroke-width="1.5"/>
-    <circle r="165" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 9"/>
-    <circle r="220" stroke-opacity="0.35" stroke-width="1.5"/>
-    <circle r="24" fill="#0B1222" stroke-width="2.5"/>
-    <circle cx="110" cy="0" r="7" fill="${accent}" stroke="none"/>
-    <circle cx="-117" cy="-117" r="6" fill="#C4B5FD" stroke="none"/>
-    <circle cx="0" cy="220" r="6" fill="#F0D68A" stroke="none"/>
+  <!-- Logo "Steps up" (25 Dec 2026) in place of the old orbit -->
+  <circle cx="960" cy="300" r="230" fill="url(#core)" opacity="0.55"/>
+  <g transform="translate(780 120) scale(9)">
+    <path d="M6 33h28" stroke="#E8ECF8" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+    <rect x="8" y="23" width="7" height="7" rx="2" fill="url(#t)" opacity="0.55"/>
+    <rect x="17" y="17" width="7" height="13" rx="2" fill="url(#t)" opacity="0.8"/>
+    <rect x="26" y="11" width="7" height="19" rx="2" fill="url(#t)"/>
+    <circle cx="29.5" cy="5.5" r="2.8" fill="url(#t)"/>
   </g>
   <text x="80" y="150" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="24" letter-spacing="5" fill="${accent}">CAREER GUIDANCE · INDIA</text>
   <rect x="80" y="178" width="64" height="3" rx="1.5" fill="${accent}"/>
