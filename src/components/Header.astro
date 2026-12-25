@@ -10,10 +10,12 @@ const logoSrc = logoFile ? `/images/${logoFile}` : null;
 
 const currentPath = Astro.url.pathname;
 const isCurrent = (path: string) => (path === '/' ? currentPath === '/' : currentPath.startsWith(path));
+// One search box on the home page (25 Dec 2026): the hero search is the first step there, so the header leaves its own out.
+const isHome = currentPath === '/' || currentPath === '/index.html';
 ---
 
 <header class="site-header">
-  <div class="container header-inner">
+  <div class:list={['container header-inner', { 'header-inner--home': isHome }]}>
     <a href="/" class="brand" aria-label={`${site.name} home`}>
       {
         logoSrc ? (
@@ -42,6 +44,7 @@ const isCurrent = (path: string) => (path === '/' ? currentPath === '/' : curren
       }
     </a>
 
+    {!isHome && (
     <form class="search" action="/search/" method="get" role="search" data-suggest-wrap>
       <label for="site-search" class="visually-hidden">Search the site</label>
       <Icon name="search" size={18} class="search-icon" />
@@ -58,6 +61,7 @@ const isCurrent = (path: string) => (path === '/' ? currentPath === '/' : curren
         <Icon name="arrow" size={18} />
       </button>
     </form>
+    )}
 
     <div class="header-actions">
       {extraNav.map((item) => (
@@ -144,6 +148,22 @@ const isCurrent = (path: string) => (path === '/' ? currentPath === '/' : curren
     }),
   );
   syncThemeButtons();
+  // No saved choice: keep following the device if it switches between light and dark while the page is open.
+  try {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem('fp-theme');
+      } catch (err) {
+        /* storage blocked */
+      }
+      if (saved === 'light' || saved === 'dark') return;
+      root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+      syncThemeButtons();
+    });
+  } catch (e) {
+    /* older browsers: the theme set on load stays */
+  }
 
   // Mobile menu toggle. Without JavaScript the menu is always shown (see <noscript> CSS).
   const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
@@ -210,6 +230,10 @@ const isCurrent = (path: string) => (path === '/' ? currentPath === '/' : curren
     align-items: center;
     gap: 0.6rem 0.6rem;
     padding-block: 0.65rem;
+  }
+  /* Home page: no header search, so no second row on phones */
+  .header-inner--home {
+    grid-template-areas: 'brand actions';
   }
 
   /* Brand */
@@ -518,6 +542,10 @@ const isCurrent = (path: string) => (path === '/' ? currentPath === '/' : curren
       grid-template-columns: auto minmax(0, 1fr) auto;
       grid-template-areas: 'brand search actions';
       gap: 1.5rem;
+    }
+    .header-inner--home {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'brand actions';
     }
     .search {
       max-width: 500px;

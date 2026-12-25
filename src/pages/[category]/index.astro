@@ -7,6 +7,7 @@ import Icon from '../../components/Icon.astro';
 import { categories, categoryByKey } from '../../config/site';
 import { getVisiblePosts, postsInCategory } from '../../lib/content';
 import type { CategoryKey } from '../../content.config';
+import { collectionSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   return categories.map((c) => ({ params: { category: c.key } }));
@@ -27,9 +28,17 @@ const intro: Record<CategoryKey, string> = {
   universities:
     'A close look at one university at a time: who it accepts, what it asks for, what it costs, the dates, and what parents should know.',
 };
+const schema = collectionSchema({
+  siteUrl: Astro.site!,
+  name: cat.name,
+  description: intro[key],
+  path: cat.path,
+  crumbs: [{ name: cat.name, path: cat.path }],
+  posts,
+});
 ---
 
-<Base title={cat.name} description={intro[key]} image={`/images/preview-${key}.png`}>
+<Base title={cat.name} description={intro[key]} image={`/images/preview-${key}.png`} schema={schema}>
   <section class={`page-hero cat-${key}`}>
     <div class="container">
       <p class="kicker"><Icon name={key} size={22} /> Category</p>

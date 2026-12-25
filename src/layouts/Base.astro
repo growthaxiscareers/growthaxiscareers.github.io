@@ -57,7 +57,16 @@ const imageUrl = new URL(image, Astro.site);
         var d = document.documentElement, t = null;
         d.classList.add('js');
         try { t = localStorage.getItem('fp-theme'); } catch (e) {}
-        d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        // A saved choice from the toggle wins; otherwise follow the device's light or dark setting.
+        // Nothing is saved here, so a visitor who never taps the toggle keeps following the device.
+        if (t !== 'light' && t !== 'dark') {
+          try { t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { t = 'dark'; }
+        }
+        d.setAttribute('data-theme', t);
+        if (t === 'light') {
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#f4f7fd');
+        }
       })();
     </script>
 

@@ -28,11 +28,17 @@ import { site, categories } from '../config/site';
       </p>
 
       <h2>Who runs it</h2>
-      <p>
-        I am {site.ownerName}, a {site.ownerTitle} in Tamil Nadu, India: {site.ownerCredentials}, with more than ten
-        years in education after a first career in IT consulting. I built this site and I write and check the posts.
-        Every post names who wrote it, who checked the facts, and when.
-      </p>
+      <div class="owner">
+        <picture>
+          <source type="image/webp" srcset="/images/madan.webp" />
+          <img class="owner-photo" src="/images/madan.jpg" alt="Madan Kumar PC" width="120" height="120" loading="lazy" decoding="async" />
+        </picture>
+        <p>
+          I am {site.ownerName}, a {site.ownerTitle} in Tamil Nadu, India: {site.ownerCredentials}, with more than ten
+          years in education after a first career in IT consulting. I built this site and I write and check the posts.
+          Every post names who wrote it, who checked the facts, and when.
+        </p>
+      </div>
       <p>
         Counsellors answer the same questions many times over. Writing the answers down once, in one trusted place,
         means every student gets the same quality of information, and parents can read it at home. More about my work is
@@ -73,3 +79,37 @@ import { site, categories } from '../config/site';
     </div>
   </div>
 </Base>
+
+<style>
+  .owner {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin: 0 0 1em;
+  }
+  .owner p {
+    margin: 0;
+  }
+  .owner picture {
+    flex: 0 0 auto;
+  }
+  .owner-photo {
+    width: 120px;
+    height: 120px;
+    max-width: none;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(120deg, #f6e3a6, #c9a84c 50%, var(--cyan)) border-box;
+    box-shadow: 0 8px 26px -12px rgb(0 0 0 / 0.45);
+  }
+  @media (max-width: 520px) {
+    .owner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+  }
+</style>

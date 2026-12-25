@@ -25,6 +25,14 @@ const gradeLines: Record<string, string> = {
   '11-12': 'Courses, entrance tests, countries, applications and deadlines. Time to get practical.',
 };
 const pad = (n: number) => String(n).padStart(2, '0');
+// "Jump to" chips under the hero on phones (25 Dec 2026): one per home section, by its id.
+const jumpLinks = [
+  { id: 'start', label: 'Start here' },
+  { id: 'explore', label: 'Explore' },
+  ...(closingSoon.length > 0 ? [{ id: 'closing-soon', label: 'Deadlines' }] : []),
+  ...(newest.length > 0 ? [{ id: 'latest', label: 'Latest guides' }] : []),
+  { id: 'tools', label: 'Roadmaps and tools' },
+];
 // Structured data (16 Nov 2026): what the site is, and the person behind it.
 const siteUrl = new URL('/', Astro.site).href;
 const person = {
@@ -119,7 +127,14 @@ const homeSchema = [
     </div>
   </section>
 
-  <section class="container section">
+  <nav class="container jump-row" aria-label="Jump to a section">
+    <span class="jump-label">Jump to</span>
+    <ul>
+      {jumpLinks.map((j) => <li><a href={`#${j.id}`}>{j.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <section class="container section home-section" id="start">
     <div class="section-head">
       <p class="kicker">Start here</p>
       <h2>Pick your grade</h2>
@@ -141,7 +156,7 @@ const homeSchema = [
     </div>
   </section>
 
-  <section class="container section">
+  <section class="container section home-section" id="explore">
     <div class="section-head">
       <p class="kicker">Explore</p>
       <h2>What do you want to explore?</h2>
@@ -169,7 +184,7 @@ const homeSchema = [
 
   {
     closingSoon.length > 0 && (
-      <section class="container section">
+      <section class="container section home-section" id="closing-soon">
         <div class="section-head section-head--row">
           <div>
             <p class="kicker">Countdown</p>
@@ -179,7 +194,7 @@ const homeSchema = [
             All deadlines <Icon name="arrow" size={16} />
           </a>
         </div>
-        <ol class="timeline">
+        <ol class="timeline home-capped">
           {closingSoon.map((it) => (
             <li class={`cat-${it.post.category}`}>
               <span class="timeline-date">{formatDateString(it.date)}</span>
@@ -197,21 +212,28 @@ const homeSchema = [
 
   {
     newest.length > 0 && (
-      <section class="container section">
+      <section class="container section home-section" id="latest">
         <div class="section-head">
           <p class="kicker">Latest</p>
           <h2>New this month</h2>
         </div>
-        <ul class="grid grid--3 newest-grid">
+        <ul class="grid grid--3 newest-grid home-capped">
           {newest.map((p) => (
             <PostCard post={p} headingLevel="h3" />
           ))}
         </ul>
+        {newest.length > 4 && (
+          <p class="see-all-phone">
+            <a class="btn btn--outline btn--small" href="/search/">
+              See all guides <Icon name="arrow" size={16} />
+            </a>
+          </p>
+        )}
       </section>
     )
   }
 
-  <section class="container section">
+  <section class="container section home-section" id="tools">
     <div class="section-head">
       <p class="kicker">Toolkit</p>
       <h2>Tools for planning</h2>
@@ -240,7 +262,7 @@ const homeSchema = [
     </div>
   </section>
 
-  <section class="container section">
+  <section class="container section home-section">
     <div class="author-strip">
       <div class="author-text">
         <p class="kicker">Who writes this</p>
@@ -331,10 +353,13 @@ const homeSchema = [
   .hero-search input::placeholder {
     color: var(--text-muted);
   }
-  @media (max-width: 799px) {
-    /* the header already shows a search box on phones */
+  /* The hero search is the only search box on the home page, phones included (the header leaves its own out). */
+  @media (max-width: 479px) {
     .hero-search {
-      display: none;
+      padding-left: 0.8rem;
+    }
+    .hero-search :global(.btn) {
+      padding-inline: 1rem;
     }
   }
   .hero-stats {
@@ -363,6 +388,28 @@ const homeSchema = [
     font-weight: 700;
     line-height: 1.1;
     color: var(--heading);
+  }
+  /* Phones: three equal columns on one line; a label may wrap inside its column */
+  @media (max-width: 599px) {
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 1.6rem;
+    }
+    .hero-stats div {
+      min-width: 0;
+      padding-left: 0.6rem;
+    }
+    .hero-stats dt {
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .hero-stats dd {
+      font-size: 1.55rem;
+    }
   }
 
   /* Orbit visual */
@@ -428,6 +475,88 @@ const homeSchema = [
     font-size: 12px;
     letter-spacing: 0.06em;
     fill: var(--text-muted);
+  }
+
+  /* ---------- Jump to (phones only) ---------- */
+  .jump-row,
+  .see-all-phone {
+    display: none;
+  }
+  @media (max-width: 699px) {
+    .jump-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: -0.6rem;
+      padding-bottom: 0.4rem;
+    }
+    .jump-label {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .jump-row ul {
+      display: flex;
+      gap: 0.45rem;
+      margin: 0;
+      padding: 0.2rem 0 0.4rem;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+    .jump-row ul::-webkit-scrollbar {
+      display: none;
+    }
+    .jump-row li {
+      flex: 0 0 auto;
+    }
+    .jump-row a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.2rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface-glass);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .jump-row a:hover,
+    .jump-row a:focus-visible {
+      border-color: var(--accent);
+      color: var(--heading);
+    }
+    .home-section {
+      scroll-margin-top: 0.6rem;
+    }
+    /* Shorter home page on phones: tighter gaps between sections, and long lists capped at four with a "See all" link */
+    .home-section.section {
+      padding-block: 1.4rem;
+    }
+    .home-section .section-head {
+      margin-bottom: 1rem;
+    }
+    .home-capped > :global(li:nth-child(n + 5)) {
+      display: none;
+    }
+    .see-all-phone {
+      display: block;
+      margin: 1rem 0 0;
+    }
+    .grade-card {
+      min-height: 0;
+    }
+    .bento-card {
+      min-height: 0;
+    }
   }
 
   /* ---------- Section heads ---------- */

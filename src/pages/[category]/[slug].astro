@@ -55,6 +55,10 @@ const modeLabel: Record<string, string> = { online: 'Online', 'in-person': 'In p
 // "Last updated" (16 Nov 2026): the date the facts were last checked, never earlier than publication.
 const updated = post.lastChecked > post.publishedDate ? post.lastChecked : post.publishedDate;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
+// "Grades 9–10, 11–12" for the meta line.
+const gradeText = post.gradeBands.length
+  ? 'Grades ' + post.gradeBands.map((g) => gradeBandLabel[g].replace(/^Grades\s*/, '')).join(', ')
+  : '';
 
 // Questions families ask: the post's own `faq`, plus, for university profiles, four questions
 // built from the quick facts card, so the answers always match the card.
@@ -138,56 +142,28 @@ if (faq.length) {
         <h1 data-pagefind-meta="title" data-pagefind-weight="10">{post.title}</h1>
         <p class="post-summary" data-pagefind-meta="summary" data-pagefind-weight="5">{post.summary}</p>
 
-        <dl class="post-facts">
-          <div>
-            <dt>For</dt>
-            <dd>{post.gradeBands.map((g) => gradeBandLabel[g]).join(', ')}</dd>
-          </div>
-          {
-            post.streams.length > 0 && (
-              <div>
-                <dt>Stream</dt>
-                <dd>{post.streams.map((s) => streamLabel[s]).join(', ')}</dd>
-              </div>
-            )
-          }
-          {
-            post.countries.length > 0 && (
-              <div>
-                <dt>Country</dt>
-                <dd>{post.countries.map((c) => countryBySlug[c].name).join(', ')}</dd>
-              </div>
-            )
-          }
-          <div>
-            <dt>Reading time</dt>
-            <dd>{post.readingMinutes} min</dd>
-          </div>
-          <div>
-            <dt>Published</dt>
-            <dd>
-              <time datetime={post.publishedDate.toISOString().slice(0, 10)}>{formatDate(post.publishedDate)}</time>
-            </dd>
-          </div>
-          <div>
-            <dt>Last updated</dt>
-            <dd>
-              <time datetime={iso(updated)}>{formatDate(updated)}</time>
-            </dd>
-          </div>
-          {
-            post.author && (
-              <div>
-                <dt>Written by</dt>
-                <dd>{post.author}</dd>
-              </div>
-            )
-          }
-        </dl>
+        {/* One compact meta line (25 Dec 2026): the same facts as before, so the guide starts on the first phone screen.
+            The tag groups moved to "Topics" at the end of the article. */}
+        <p class="post-meta">
+          {gradeText && <span class="post-meta-item"><span class="visually-hidden">For: </span>{gradeText}</span>}
+          {post.streams.length > 0 && (
+            <span class="post-meta-item"><span class="visually-hidden">Stream: </span>{post.streams.map((s) => streamLabel[s]).join(', ')}</span>
+          )}
+          {post.countries.length > 0 && (
+            <span class="post-meta-item"><span class="visually-hidden">Country: </span>{post.countries.map((c) => countryBySlug[c].name).join(', ')}</span>
+          )}
+          <span class="post-meta-item post-meta-item--nw">{post.readingMinutes} min read</span>
+          <span class="post-meta-item post-meta-item--nw">
+            Published <time datetime={iso(post.publishedDate)}>{formatDate(post.publishedDate)}</time>
+          </span>
+          {iso(updated) !== iso(post.publishedDate) && (
+            <span class="post-meta-item post-meta-item--nw">
+              Updated <time datetime={iso(updated)}>{formatDate(updated)}</time>
+            </span>
+          )}
+          {post.author && <span class="post-meta-item">by {post.author}</span>}
+        </p>
 
-        <div class="post-tags" data-pagefind-weight="8">
-          <TagChips tags={post.tags} grouped />
-        </div>
         <div hidden>
           {/* Search words: tag names, search words and category names, indexed but not shown (PRD 8). */}
           <span data-pagefind-weight="8">
@@ -447,6 +423,17 @@ if (faq.length) {
         </p>
 
         {
+          post.tags.length > 0 && (
+            <section class="post-topics" aria-labelledby="topics-heading">
+              <h2 id="topics-heading">Topics</h2>
+              <div class="post-tags" data-pagefind-weight="8">
+                <TagChips tags={post.tags} grouped />
+              </div>
+            </section>
+          )
+        }
+
+        {
           related.length > 0 && (
             <section class="related" data-pagefind-ignore>
               <h2>You may also like</h2>
@@ -573,31 +560,35 @@ if (faq.length) {
     color: var(--text-muted);
     max-width: 62ch;
   }
-  .post-facts {
+  .post-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.6rem;
-    margin: 0 0 1rem;
-    font-size: 0.95rem;
-  }
-  .post-facts div {
-    display: flex;
-    gap: 0.4rem;
-  }
-  .post-facts dt {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    align-self: center;
-  }
-  .post-facts dd {
+    gap: 0.15rem 0;
     margin: 0;
-    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-muted);
   }
-  .post-tags {
-    margin-top: 0.6rem;
+  .post-meta-item--nw {
+    white-space: nowrap;
+  }
+  /* The dot sits after each item, so a wrapped line never starts with one */
+  .post-meta-item:not(:last-child)::after {
+    content: '·';
+    margin: 0 0.5rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+  }
+  .post-meta time {
+    color: var(--text);
+  }
+  .post-topics {
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .post-topics h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.1rem;
   }
 
   .post-layout {

@@ -5,6 +5,7 @@ import PostList from '../../components/PostList.astro';
 import Icon from '../../components/Icon.astro';
 import { tags, tagGroupNames } from '../../lib/data';
 import { getVisiblePosts, postsWithTag } from '../../lib/content';
+import { collectionSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getVisiblePosts();
@@ -15,9 +16,21 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.props;
 const posts = postsWithTag(await getVisiblePosts(), tag.slug);
+const description = tag.description || `Every post about ${tag.name}.`;
+const schema = collectionSchema({
+  siteUrl: Astro.site!,
+  name: `${tag.name} posts`,
+  description,
+  path: `/tags/${tag.slug}/`,
+  crumbs: [
+    { name: 'Tags', path: '/tags/' },
+    { name: tag.name, path: `/tags/${tag.slug}/` },
+  ],
+  posts,
+});
 ---
 
-<Base title={`${tag.name} posts`} description={tag.description || `Every post about ${tag.name}.`}>
+<Base title={`${tag.name} posts`} description={description} schema={schema}>
   <section class="page-hero tag-hero">
     <div class="container">
       <p class="kicker">{tagGroupNames[tag.group]}</p>

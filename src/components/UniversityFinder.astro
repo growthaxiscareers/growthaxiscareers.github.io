@@ -74,13 +74,23 @@ const routes = glanceRoutes.filter((r) => rows.some((x) => x.g.routes.includes(r
 const kinds = Object.keys(glanceKindLabel).filter((k) => rows.some((x) => x.g.kind === k));
 const bands = glanceFeeBands.filter((b) => rows.some((x) => x.g.fee_band === b));
 const nProfiles = profileRows.length;
+// Opening view (25 Dec 2026): the universities with a full guide here, Tamil Nadu first, then A to Z; the first six show
+// until the reader searches, filters or taps "Browse all". Order of the table itself is unchanged.
+const FEATURED = 6;
+const featured = new Set(
+  [...profileRows]
+    .sort((a, b) => Number(b.g.region === 'Tamil Nadu') - Number(a.g.region === 'Tamil Nadu') || byName(a, b))
+    .slice(0, FEATURED),
+);
+const nFeatured = featured.size;
 ---
 
 <section class="finder" data-finder aria-labelledby="finder-heading">
   <h2 id="finder-heading">University Finder</h2>
   <p class="finder-lead">
     Search <strong>{rows.length} universities and colleges</strong> in India and abroad. {nProfiles} have a full profile
-    here; the others link to their official websites. Until you search or filter, you see five picked at random.
+    here; the others link to their official websites. Until you search or filter, you see {nFeatured} of the universities
+    with a full guide here, Tamil Nadu first.
   </p>
 
   <form class="finder-filters js-only" data-finder-form aria-label="Filter universities">
@@ -155,6 +165,7 @@ const nProfiles = profileRows.length;
               data-fee={String(feeIndex(r.g.fee_band))}
               data-cambridge={r.g.cambridge}
               data-profile={r.external ? '0' : '1'}
+              data-featured={featured.has(r) ? '1' : undefined}
             >
               <th scope="row" data-label="University">
                 {
@@ -212,14 +223,9 @@ const nProfiles = profileRows.length;
     const count = root.querySelector<HTMLElement>('[data-finder-count]')!;
     const empty = root.querySelector<HTMLElement>('[data-finder-empty]')!;
     const moreWrap = root.querySelector<HTMLElement>('[data-finder-more-wrap]')!;
-    // Default view (15 Nov 2026 decision): five full profiles picked at random, 3 in India and 2 abroad,
-    // so the page is short; search, filters and "Browse all" always cover every row.
-    const shuffle = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
-    const profiles = rows.filter((r) => r.dataset.profile === '1');
-    const pick = new Set([
-      ...shuffle(profiles.filter((r) => r.dataset.india === '1')).slice(0, 3),
-      ...shuffle(profiles.filter((r) => r.dataset.india === '0')).slice(0, 2),
-    ]);
+    // Default view (25 Dec 2026, replaces the random five of 15 Nov 2026): the rows marked data-featured at build time,
+    // universities with a full guide here, Tamil Nadu first; search, filters and "Browse all" always cover every row.
+    const pick = new Set(rows.filter((r) => r.dataset.featured === '1'));
     let expanded = false;
     root.querySelector('[data-finder-more]')!.addEventListener('click', () => {
       expanded = true;
@@ -256,7 +262,7 @@ const nProfiles = profileRows.length;
           (!cam || d.cambridge === 'yes') &&
           (!prof || d.profile === '1');
         if (ok) matched++;
-        // With no filter set, show only the random five until "Browse all" is pressed.
+        // With no filter set, show only the featured rows until "Browse all" is pressed.
         const visible = ok && (filtered || expanded || pick.has(r));
         r.hidden = !visible;
         if (visible) shown++;
@@ -267,7 +273,7 @@ const nProfiles = profileRows.length;
           ? `Showing all ${rows.length}`
           : filtered
             ? `${matched} of ${rows.length} match`
-            : `Showing ${shown} of ${rows.length}, picked at random. Search or filter to find any of the ${rows.length}.`;
+            : `Showing ${shown} universities with a full guide here. Search or filter to see all ${rows.length}.`;
       empty.hidden = matched > 0;
       const out = new URLSearchParams();
       f.forEach((v, k) => v && out.set(k, String(v)));

@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import { tags, tagGroupNames, tagGroupOrder } from '../../lib/data';
 import { getVisiblePosts } from '../../lib/content';
+import { collectionSchema } from '../../lib/schema';
 
 const posts = await getVisiblePosts();
 const counts = new Map<string, number>();
@@ -14,9 +15,17 @@ const groups = tagGroupOrder
     tags: tags.filter((t) => t.group === g && counts.get(t.slug)).sort((a, b) => a.name.localeCompare(b.name)),
   }))
   .filter((g) => g.tags.length);
+const description = 'Every topic on Growth Axis Careers, grouped by subject, exam, skill, level and audience.';
+const schema = collectionSchema({
+  siteUrl: Astro.site!,
+  name: 'Browse All Tags',
+  description,
+  path: '/tags/',
+  crumbs: [{ name: 'Tags', path: '/tags/' }],
+});
 ---
 
-<Base title="Browse All Tags" description="Every topic on Growth Axis Careers, grouped by subject, exam, skill, level and audience.">
+<Base title="Browse All Tags" description={description} schema={schema}>
   <div class="container section">
     <h1>Browse All Tags</h1>
     <p class="prose">Tap a tag to see every post about it. Start typing to narrow the list.</p>
