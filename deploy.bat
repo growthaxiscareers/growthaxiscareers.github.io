@@ -24,10 +24,29 @@ if /i not "!BRANCH!"=="main" (
 echo  Getting the latest version from GitHub...
 git pull --rebase --autostash origin main
 if errorlevel 1 goto :pullfailed
+:: The pull can succeed and still leave half-merged files when unsaved work here clashes.
+git ls-files -u | findstr "." >nul
+if not errorlevel 1 (
+    echo.
+    echo  Your unpublished changes here clash with newer changes from GitHub,
+    echo  so nothing was published. These files need sorting out:
+    echo.
+    git diff --name-only --diff-filter=U
+    echo.
+    echo  Your own changes are also kept safe in "git stash". Ask Claude Code to sort it out.
+    pause & exit /b 1
+)
 echo  [OK] Up to date with GitHub.
 echo.
 
 :: ---- 2. Build and check; stop if it fails ----
+echo  Getting the fonts and tools the site needs...
+call npm install --no-audit --no-fund
+if errorlevel 1 (
+    echo.
+    echo  Could not get everything the site needs, so nothing was published.
+    pause & exit /b 1
+)
 echo  Building and checking the site...
 call npm run build
 if errorlevel 1 (
@@ -40,6 +59,21 @@ echo.
 
 :: ---- 3. Commit and push; GitHub Actions does the publishing ----
 git add -A
+:: Stop if the look from before 31 Dec 2026 has come back. Update these two checks at the next redesign.
+git grep -l --cached -F "fontsource-variable/space-grotesk" -- package.json src
+if not errorlevel 1 (
+    echo.
+    echo  The old design is back in the files listed above, so nothing was published.
+    echo  Ask Claude Code to bring them up to the Colour Blocks look, then run this again.
+    pause & exit /b 1
+)
+git grep -q --cached -F "fontsource-variable/plus-jakarta-sans" -- package.json
+if errorlevel 1 (
+    echo.
+    echo  The Colour Blocks design is missing from this folder, so nothing was published.
+    echo  Ask Claude Code to bring it back from GitHub, then run this again.
+    pause & exit /b 1
+)
 git diff --cached --quiet
 if not errorlevel 1 (
     echo  Nothing new to publish.
