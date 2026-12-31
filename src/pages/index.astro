@@ -25,6 +25,8 @@ const gradeLines: Record<string, string> = {
   '11-12': 'Courses, entrance tests, countries, applications and deadlines. Time to get practical.',
 };
 const pad = (n: number) => String(n).padStart(2, '0');
+// Colour Blocks (31 Dec 2026): one soft tile colour per grade and per toolkit card.
+const gradeTiles = ['var(--mint)', 'var(--peach)', 'var(--sky)'];
 // "Jump to" chips under the hero on phones (25 Dec 2026): one per home section, by its id.
 const jumpLinks = [
   { id: 'start', label: 'Start here' },
@@ -65,67 +67,36 @@ const homeSchema = [
 ---
 
 <Base title={site.name} fullTitle={site.homeTitle} description={site.tagline} keywords="Growth Axis Careers, Future Pathways, career guidance India, CAP Accredited Career Counsellor, Educational Consultant, university guidance, university admissions, student counselling, careers after 12th, study abroad, career counselling for students, Grade 6 to 8, Grade 9 to 10, Grade 11 to 12, guidance for parents, JEE, CLAT, AILET, NID, UCEED, NIFT, IPMAT, VITEEE, Cambridge exams, internships, summer programmes, competitions, scholarships, application deadlines, university rankings, QS rankings, THE rankings, NIRF rankings, university fees and entry rules, study in USA, study in UK, study in Singapore, study in Germany, study in Hong Kong, engineering careers, law careers, computer science careers, science and research careers, career roadmaps, Cambridge IGCSE, AS and A Level, Tamil Nadu, India" schema={homeSchema}>
-  <section class="home-hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">Career guidance · students &amp; parents · India</p>
-        <h1>Find your path, <span class="grad-text">one step at a time.</span></h1>
-        <p class="hero-lead">
-          Clear, friendly guides on careers, courses, countries and opportunities, written by career counsellor{' '}
-          {site.ownerName} for students and parents in India.
-        </p>
-        <form class="hero-search" action="/search/" method="get" role="search" data-suggest-wrap>
-          <label for="home-search" class="visually-hidden">Search the site</label>
-          <Icon name="search" size={20} class="hero-search-icon" />
-          <input
-            id="home-search"
-            type="search"
-            name="q"
-            placeholder="Try “engineering”, “NEET” or “study in Canada”"
-            autocomplete="off"
-            enterkeyhint="search"
-            data-suggest
-          />
-          <button type="submit" class="btn">Search</button>
-        </form>
-        <dl class="hero-stats">
-          <div><dt>Guides</dt><dd>{pad(all.length)}</dd></div>
-          <div><dt>Career roadmaps</dt><dd>{pad(roleCount)}</dd></div>
-          <div><dt>Dates tracked</dt><dd>{pad(upcoming.length)}</dd></div>
-        </dl>
-      </div>
+  <div class="container blocks">
+    <section class="tile tile--hero" aria-labelledby="home-title">
+      <p class="hero-kicker">Career guidance · students &amp; parents · India</p>
+      <h1 id="home-title">Find your path, one step at a time.</h1>
+      <p class="hero-lead">
+        Clear, friendly guides on careers, courses, countries and opportunities, written by career counsellor{' '}
+        {site.ownerName} for students and parents in India.
+      </p>
+      <form class="hero-search" action="/search/" method="get" role="search" data-suggest-wrap>
+        <label for="home-search" class="visually-hidden">Search the site</label>
+        <Icon name="search" size={20} class="hero-search-icon" />
+        <input
+          id="home-search"
+          type="search"
+          name="q"
+          placeholder="Try “engineering”, “NEET” or “study in Canada”"
+          autocomplete="off"
+          enterkeyhint="search"
+          data-suggest
+        />
+        <button type="submit" class="btn">Search</button>
+      </form>
+    </section>
 
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 400 400" class="orbit-svg">
-          <defs>
-            <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#5ee7ff" stop-opacity="0.9" />
-              <stop offset="0.45" stop-color="#818cf8" stop-opacity="0.35" />
-              <stop offset="1" stop-color="#818cf8" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#5ee7ff" />
-              <stop offset="1" stop-color="#c084fc" />
-            </linearGradient>
-          </defs>
-          <circle cx="200" cy="200" r="70" fill="url(#core-glow)" />
-          <circle cx="200" cy="200" r="92" class="ring" />
-          <circle cx="200" cy="200" r="136" class="ring ring--dash" />
-          <circle cx="200" cy="200" r="180" class="ring" />
-          <g class="spin spin--a"><circle cx="292" cy="200" r="5" fill="#5ee7ff" /></g>
-          <g class="spin spin--b"><circle cx="200" cy="64" r="4" fill="#c4b5fd" /></g>
-          <g class="spin spin--c"><circle cx="20" cy="200" r="4.5" fill="#f0d68a" /></g>
-          <circle cx="200" cy="200" r="22" class="core" stroke="url(#ring)" stroke-width="2" />
-          <text x="200" y="205" text-anchor="middle" class="core-label">YOU</text>
-          <g class="node"><circle cx="200" cy="20" r="5" /><text x="214" y="24">Careers</text></g>
-          <g class="node"><circle cx="356" cy="110" r="5" /><text x="290" y="96">Courses</text></g>
-          <g class="node"><circle cx="356" cy="290" r="5" /><text x="266" y="320">Countries</text></g>
-          <g class="node"><circle cx="105" cy="327" r="5" /><text x="20" y="360">Universities</text></g>
-          <g class="node"><circle cx="72" cy="138" r="5" /><text x="10" y="118">Opportunities</text></g>
-        </svg>
-      </div>
-    </div>
-  </section>
+    <dl class="stat-stack">
+      <div class="tile stat stat--ink"><dt>Guides</dt><dd>{pad(all.length)}</dd></div>
+      <div class="tile stat stat--sky"><dt>Career roadmaps</dt><dd>{pad(roleCount)}</dd></div>
+      <div class="tile stat stat--peach"><dt>Dates tracked</dt><dd>{pad(upcoming.length)}</dd></div>
+    </dl>
+  </div>
 
   <nav class="container jump-row" aria-label="Jump to a section">
     <span class="jump-label">Jump to</span>
@@ -136,19 +107,18 @@ const homeSchema = [
 
   <section class="container section home-section" id="start">
     <div class="section-head">
-      <p class="kicker">Start here</p>
       <h2>Pick your grade</h2>
       <p class="section-lead">Not sure where to begin? Each grade has its own starting page with the posts to read first.</p>
     </div>
-    <div class="grid grid--3 grade-grid">
+    <div class="grade-grid">
       {
         gradeBands.map((g, i) => (
-          <a href={g.path} class={`card grade-card grade-card--${i + 1}`}>
-            <span class="grade-num">{g.short.replace('–', '—')}</span>
+          <a href={g.path} class="tile grade-tile" style={`--tile: ${gradeTiles[i]}; --d: ${i * 0.08}s`}>
+            <span class="grade-num">{g.short}</span>
             <span class="grade-label">{g.label}</span>
             <span class="grade-line">{gradeLines[g.key]}</span>
-            <span class="grade-go">
-              Start <Icon name="arrow" size={18} />
+            <span class="pill-go">
+              Start here <Icon name="arrow" size={16} />
             </span>
           </a>
         ))
@@ -158,23 +128,20 @@ const homeSchema = [
 
   <section class="container section home-section" id="explore">
     <div class="section-head">
-      <p class="kicker">Explore</p>
       <h2>What do you want to explore?</h2>
     </div>
-    <div class="bento">
+    <div class="cat-grid">
       {
         categories.map((c, i) => (
-          <a href={c.path} class={`card bento-card cat-${c.key} ${i === 0 ? 'bento-card--wide' : ''}`}>
-            <span class="bento-icon">
-              <Icon name={c.key} size={26} />
+          <a href={c.path} class={`tile cat-tile cat-${c.key} ${i === 0 ? 'cat-tile--wide' : ''}`}>
+            <span class="cat-top">
+              <span class="cat-name">{c.name}</span>
+              <Icon name={c.key} size={26} class="cat-icon" />
             </span>
-            <span class="bento-name">{c.name}</span>
-            <span class="bento-blurb">{c.blurb}</span>
-            <span class="bento-foot">
-              <span class="bento-count">
-                {pad(counts[c.key])} post{counts[c.key] === 1 ? '' : 's'}
-              </span>
-              <Icon name="arrow" size={20} class="bento-arrow" />
+            <span class="cat-blurb">{c.blurb}</span>
+            <span class="cat-foot">
+              <span class="cat-word">post{counts[c.key] === 1 ? '' : 's'}</span>
+              <span class="cat-count">{pad(counts[c.key])}</span>
             </span>
           </a>
         ))
@@ -182,39 +149,66 @@ const homeSchema = [
     </div>
   </section>
 
-  {
-    closingSoon.length > 0 && (
-      <section class="container section home-section" id="closing-soon">
-        <div class="section-head section-head--row">
-          <div>
-            <p class="kicker">Countdown</p>
-            <h2>Closing soon</h2>
+  <div class="container soon-tools">
+    {
+      closingSoon.length > 0 && (
+        <section class="tile soon-panel home-section" id="closing-soon" aria-labelledby="soon-title">
+          <div class="soon-head">
+            <h2 id="soon-title">Closing soon</h2>
+            <a href="/deadlines/">All deadlines</a>
           </div>
-          <a class="btn btn--outline btn--small" href="/deadlines/">
-            All deadlines <Icon name="arrow" size={16} />
-          </a>
-        </div>
-        <ol class="timeline home-capped">
-          {closingSoon.map((it) => (
-            <li class={`cat-${it.post.category}`}>
-              <span class="timeline-date">{formatDateString(it.date)}</span>
-              <span class="timeline-body">
-                <a href={it.post.path}>{it.kind === 'key-date' ? it.label : it.post.title}</a>
-                <span class="timeline-label">{it.kind === 'key-date' ? it.post.title : it.label}</span>
-              </span>
-              <DeadlineBadge deadline={it.date} rolling={false} kind={it.kind} />
-            </li>
-          ))}
-        </ol>
-      </section>
-    )
-  }
+          <ol class="soon-list home-capped">
+            {closingSoon.map((it) => {
+              const left = daysLeft(it.date, today);
+              return (
+                <li class={`cat-${it.post.category}`}>
+                  <span class="soon-row">
+                    <a href={it.post.path}>{it.kind === 'key-date' ? it.label : it.post.title}</a>
+                    <DeadlineBadge deadline={it.date} rolling={false} kind={it.kind} />
+                  </span>
+                  <span class="soon-bar" aria-hidden="true">
+                    <span data-soon-fill={it.date} style={`--fill: ${Math.max(6, Math.min(100, Math.round(((14 - left) / 14) * 100)))}%`}></span>
+                  </span>
+                  <span class="soon-meta">
+                    {formatDateString(it.date)} · {it.kind === 'key-date' ? it.post.title : it.label}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )
+    }
+
+    <section class="tools-grid home-section" id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="visually-hidden">Tools for planning</h2>
+      <a class="tile tool-tile tool--ink" href="/roadmaps/">
+        <Icon name="route" size={24} />
+        <span class="tool-name">Career Roadmaps</span>
+        <span class="tool-desc">{roleCount} roles mapped to subjects, degrees and entrance exams.</span>
+      </a>
+      <a class="tile tool-tile tool--mint" href="/deadlines/">
+        <Icon name="calendar" size={24} />
+        <span class="tool-name">Upcoming Deadlines</span>
+        <span class="tool-desc">Every application date and key date in one list.</span>
+      </a>
+      <a class="tile tool-tile tool--sky" href="/parents/">
+        <Icon name="parents" size={24} />
+        <span class="tool-name">For Parents</span>
+        <span class="tool-desc">Short summaries and a question to ask at home.</span>
+      </a>
+      <a class="tile tool-tile tool--peach" href="/saved/">
+        <Icon name="bookmark" size={24} />
+        <span class="tool-name">My Saved Posts</span>
+        <span class="tool-desc">Save posts on this device and come back to them.</span>
+      </a>
+    </section>
+  </div>
 
   {
     newest.length > 0 && (
       <section class="container section home-section" id="latest">
         <div class="section-head">
-          <p class="kicker">Latest</p>
           <h2>New this month</h2>
         </div>
         <ul class="grid grid--3 newest-grid home-capped">
@@ -233,39 +227,10 @@ const homeSchema = [
     )
   }
 
-  <section class="container section home-section" id="tools">
-    <div class="section-head">
-      <p class="kicker">Toolkit</p>
-      <h2>Tools for planning</h2>
-    </div>
-    <div class="grid grid--4 tools-grid">
-      <a class="card tool-card" href="/roadmaps/">
-        <Icon name="route" size={24} />
-        <span class="tool-name">Career Roadmaps</span>
-        <span class="tool-desc">{roleCount} roles mapped to subjects, degrees and entrance exams.</span>
-      </a>
-      <a class="card tool-card" href="/deadlines/">
-        <Icon name="calendar" size={24} />
-        <span class="tool-name">Upcoming Deadlines</span>
-        <span class="tool-desc">Every application date and key date in one list.</span>
-      </a>
-      <a class="card tool-card" href="/parents/">
-        <Icon name="parents" size={24} />
-        <span class="tool-name">For Parents</span>
-        <span class="tool-desc">Short summaries and a question to ask at home.</span>
-      </a>
-      <a class="card tool-card" href="/saved/">
-        <Icon name="bookmark" size={24} />
-        <span class="tool-name">My Saved Posts</span>
-        <span class="tool-desc">Save posts on this device and come back to them.</span>
-      </a>
-    </div>
-  </section>
-
   <section class="container section home-section">
     <div class="author-strip">
       <div class="author-text">
-        <p class="kicker">Who writes this</p>
+        <h2 class="author-title">Who writes this</h2>
         <p class="author-line">
           Every guide is written and checked by <strong>{site.ownerName}</strong>, {site.ownerCredentials}.
         </p>
@@ -283,41 +248,81 @@ const homeSchema = [
 <script>
   import '../scripts/suggest';
   import '../scripts/deadlines';
+
+  // Closing soon bars: fuller as the date gets nearer, worked out from today's date in India.
+  const istToday = () => {
+    const now = new Date(Date.now() + 5.5 * 3600 * 1000);
+    return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  };
+  document.querySelectorAll<HTMLElement>('[data-soon-fill]').forEach((el) => {
+    const [y, m, d] = (el.dataset.soonFill || '').split('-').map(Number);
+    if (!y || !m || !d) return;
+    const left = Math.round((Date.UTC(y, m - 1, d) - istToday()) / 86400000);
+    const pct = Math.max(6, Math.min(100, Math.round(((14 - left) / 14) * 100)));
+    el.style.setProperty('--fill', `${pct}%`);
+  });
 </script>
 
 <style>
-  /* ---------- Hero ---------- */
-  .home-hero {
+  /* ---------- Colour Blocks home (31 Dec 2026, design option 3) ---------- */
+  .tile {
     position: relative;
-    padding-block: 3rem 2.4rem;
-    overflow: hidden;
+    display: block;
+    border-radius: 28px;
+    color: var(--tile-text);
+    text-decoration: none;
+    animation: tile-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--d, 0s);
   }
-  .hero-grid {
+  a.tile {
+    transition: transform 0.2s;
+  }
+  a.tile:hover {
+    color: var(--tile-text);
+    transform: translateY(-3px);
+  }
+  @keyframes tile-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+
+  /* Hero block: butter tile beside three stat tiles */
+  .blocks {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: 2rem;
+    gap: 16px;
+    padding-top: 1.2rem;
   }
-  @media (min-width: 960px) {
-    .home-hero {
-      padding-block: 4.5rem 3.5rem;
-    }
-    .hero-grid {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  @media (min-width: 900px) {
+    .blocks {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      padding-top: 1.6rem;
     }
   }
-  .home-hero h1 {
-    font-size: clamp(2.3rem, 1.3rem + 4vw, 4rem);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    max-width: 14ch;
-    margin-bottom: 1rem;
+  .tile--hero {
+    background: var(--butter);
+    padding: clamp(1.6rem, 1rem + 3vw, 3rem);
+  }
+  .hero-kicker {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .tile--hero h1 {
+    margin: 0.7rem 0 0;
+    font-size: clamp(2.4rem, 1.2rem + 5vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--tile-text);
+    max-width: 13ch;
   }
   .hero-lead {
-    max-width: 54ch;
-    font-size: 1.12rem;
-    color: var(--text-muted);
-    margin-bottom: 1.6rem;
+    margin: 1.1rem 0 0;
+    max-width: 52ch;
+    font-size: 1.1rem;
+    color: var(--tile-text);
   }
   .hero-search {
     position: relative;
@@ -325,20 +330,17 @@ const homeSchema = [
     align-items: center;
     gap: 0.4rem;
     max-width: 600px;
-    padding: 6px 6px 6px 1rem;
-    border: 1px solid var(--border-strong);
+    margin-top: 1.6rem;
+    padding: 6px 6px 6px 1.1rem;
     border-radius: 999px;
-    background: var(--surface-glass);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #ffffff;
+    border: 2px solid transparent;
   }
   .hero-search:focus-within {
-    border-color: var(--accent);
-    box-shadow: var(--glow);
+    border-color: #1D1B20;
   }
   .hero-search :global(.hero-search-icon) {
-    color: var(--accent);
+    color: #55525C;
   }
   .hero-search input {
     flex: 1 1 auto;
@@ -346,14 +348,19 @@ const homeSchema = [
     min-height: 44px;
     border: 0;
     background: transparent;
-    color: var(--text);
+    color: #1D1B20;
     font: inherit;
+    font-size: 1rem;
     outline: none;
   }
   .hero-search input::placeholder {
-    color: var(--text-muted);
+    color: #6B6873;
   }
-  /* The hero search is the only search box on the home page, phones included (the header leaves its own out). */
+  .hero-search :global(.btn) {
+    background: #1D1B20;
+    border-color: #1D1B20;
+    color: #ffffff;
+  }
   @media (max-width: 479px) {
     .hero-search {
       padding-left: 0.8rem;
@@ -362,119 +369,62 @@ const homeSchema = [
       padding-inline: 1rem;
     }
   }
-  .hero-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem 2.2rem;
-    margin: 2rem 0 0;
+
+  .stat-stack {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
   }
-  .hero-stats div {
+  @media (min-width: 900px) {
+    .stat-stack {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+  .stat {
     display: flex;
     flex-direction: column-reverse;
-    padding-left: 0.9rem;
-    border-left: 1px solid var(--border-strong);
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 1rem 1.1rem;
   }
-  .hero-stats dt {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
+  @media (min-width: 900px) {
+    .stat {
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 1.7rem;
+    }
   }
-  .hero-stats dd {
+  .stat:nth-child(2) {
+    --d: 0.1s;
+  }
+  .stat:nth-child(3) {
+    --d: 0.2s;
+  }
+  .stat dt {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .stat dd {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--heading);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
   }
-  /* Phones: three equal columns on one line; a label may wrap inside its column */
-  @media (max-width: 599px) {
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
-      margin-top: 1.6rem;
-    }
-    .hero-stats div {
-      min-width: 0;
-      padding-left: 0.6rem;
-    }
-    .hero-stats dt {
-      font-size: 0.6rem;
-      letter-spacing: 0.08em;
-      line-height: 1.3;
-      overflow-wrap: anywhere;
-    }
-    .hero-stats dd {
-      font-size: 1.55rem;
-    }
+  .stat--ink {
+    background: var(--ink);
+    color: var(--on-ink);
   }
-
-  /* Orbit visual */
-  .hero-visual {
-    display: none;
+  .stat--sky {
+    background: var(--sky);
   }
-  @media (min-width: 960px) {
-    .hero-visual {
-      display: block;
-      max-width: 440px;
-      justify-self: end;
-      width: 100%;
-    }
-  }
-  .orbit-svg {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-  .ring {
-    fill: none;
-    stroke: url(#ring);
-    stroke-width: 1;
-    opacity: 0.45;
-  }
-  .ring--dash {
-    stroke-dasharray: 3 7;
-    opacity: 0.6;
-  }
-  .spin {
-    transform-origin: 200px 200px;
-    animation: spin 24s linear infinite;
-  }
-  .spin--b {
-    animation-duration: 36s;
-    animation-direction: reverse;
-  }
-  .spin--c {
-    animation-duration: 52s;
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  .core {
-    fill: var(--surface);
-  }
-  .core-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    fill: var(--heading);
-  }
-  .node circle {
-    fill: var(--bg);
-    stroke: #5ee7ff;
-    stroke-width: 2;
-    filter: drop-shadow(0 0 6px rgb(94 231 255 / 0.8));
-  }
-  .node text {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    fill: var(--text-muted);
+  .stat--peach {
+    background: var(--peach);
   }
 
   /* ---------- Jump to (phones only) ---------- */
@@ -487,15 +437,12 @@ const homeSchema = [
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      margin-top: -0.6rem;
-      padding-bottom: 0.4rem;
+      padding-top: 1rem;
     }
     .jump-label {
       flex: 0 0 auto;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--text-muted);
     }
     .jump-row ul {
@@ -506,7 +453,6 @@ const homeSchema = [
       list-style: none;
       overflow-x: auto;
       scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
       min-width: 0;
     }
     .jump-row ul::-webkit-scrollbar {
@@ -518,26 +464,19 @@ const homeSchema = [
     .jump-row a {
       display: inline-flex;
       align-items: center;
-      min-height: 36px;
-      padding: 0.2rem 0.85rem;
-      border: 1px solid var(--border-strong);
+      min-height: 38px;
+      padding: 0.2rem 0.9rem;
       border-radius: 999px;
-      background: var(--surface-glass);
+      background: var(--stone);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
     }
-    .jump-row a:hover,
-    .jump-row a:focus-visible {
-      border-color: var(--accent);
-      color: var(--heading);
-    }
     .home-section {
       scroll-margin-top: 0.6rem;
     }
-    /* Shorter home page on phones: tighter gaps between sections, and long lists capped at four with a "See all" link */
     .home-section.section {
       padding-block: 1.4rem;
     }
@@ -551,260 +490,270 @@ const homeSchema = [
       display: block;
       margin: 1rem 0 0;
     }
-    .grade-card {
-      min-height: 0;
-    }
-    .bento-card {
-      min-height: 0;
-    }
   }
 
   /* ---------- Section heads ---------- */
   .section-head {
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.2rem;
   }
   .section-head h2 {
     margin: 0;
+    font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.3rem);
   }
   .section-lead {
     margin: 0.5rem 0 0;
     color: var(--text-muted);
     max-width: 60ch;
   }
-  .section-head--row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 0.8rem 1rem;
-  }
 
-  /* ---------- Grade cards ---------- */
-  .grade-card {
+  /* ---------- Grade tiles ---------- */
+  .grade-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  @media (min-width: 700px) {
+    .grade-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .grade-tile {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    min-height: 210px;
-    text-decoration: none;
-    color: var(--text);
-    overflow: hidden;
-  }
-  .grade-card::before {
-    content: '';
-    position: absolute;
-    inset: auto -30% -60% auto;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--g), transparent 70%);
-    opacity: 0.22;
-    transition: opacity 0.25s;
-  }
-  .grade-card--1 {
-    --g: #5ee7ff;
-  }
-  .grade-card--2 {
-    --g: #818cf8;
-  }
-  .grade-card--3 {
-    --g: #c084fc;
-  }
-  .grade-card:hover {
-    color: var(--text);
-    transform: translateY(-3px);
-    border-color: var(--g);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--g) 40%, transparent), 0 18px 44px -18px var(--g);
-  }
-  .grade-card:hover::before {
-    opacity: 0.4;
+    gap: 0.35rem;
+    padding: 1.8rem;
+    background: var(--tile);
   }
   .grade-num {
-    font-family: var(--font-mono);
-    font-size: 2.3rem;
-    font-weight: 600;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
     line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--g);
-    text-shadow: 0 0 24px color-mix(in srgb, var(--g) 60%, transparent);
-  }
-  :global(:root[data-theme='light']) .grade-card--1 {
-    --g: #0e7490;
-  }
-  :global(:root[data-theme='light']) .grade-card--2 {
-    --g: #4f46e5;
-  }
-  :global(:root[data-theme='light']) .grade-card--3 {
-    --g: #7c3aed;
+    letter-spacing: -0.04em;
   }
   .grade-label {
     font-family: var(--font-heading);
-    font-size: 1.3rem;
-    font-weight: 650;
-    color: var(--heading);
-    margin-top: 0.4rem;
+    font-weight: 700;
+    font-size: 1.15rem;
   }
   .grade-line {
-    color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 0.97rem;
   }
-  .grade-go {
-    position: relative;
+  .pill-go {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    margin-top: auto;
-    padding-top: 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--g);
+    gap: 0.4rem;
+    align-self: flex-start;
+    margin-top: 1.2rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: #1D1B20;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.92rem;
   }
 
-  /* ---------- Bento categories ---------- */
-  .bento {
+  /* ---------- Category tiles ---------- */
+  .cat-grid {
     display: grid;
-    gap: 1rem;
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
   @media (min-width: 600px) {
-    .bento {
+    .cat-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .bento-card--wide {
+    .cat-tile--wide {
       grid-column: 1 / -1;
     }
   }
   @media (min-width: 960px) {
-    .bento {
+    .cat-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.2rem;
     }
-    .bento-card--wide {
+    .cat-tile--wide {
       grid-column: span 2;
     }
   }
-  .bento-card {
+  .cat-tile {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.5rem;
     min-height: 190px;
-    text-decoration: none;
-    color: var(--text);
-    overflow: hidden;
+    padding: 1.6rem 1.7rem;
+    background: var(--cat-soft);
   }
-  .bento-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(420px 200px at 100% 0%, color-mix(in srgb, var(--cat) 16%, transparent), transparent 70%);
-    pointer-events: none;
-  }
-  .bento-card:hover {
-    color: var(--text);
-    transform: translateY(-3px);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cat) 45%, transparent), 0 18px 44px -20px var(--cat);
-  }
-  .bento-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
-    color: var(--cat);
-    background: color-mix(in srgb, var(--cat) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--cat) 35%, transparent);
-    box-shadow: 0 0 22px -6px var(--cat);
-    margin-bottom: 0.4rem;
-  }
-  .bento-name {
-    font-family: var(--font-heading);
-    font-size: 1.3rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
-    color: var(--heading);
-  }
-  .bento-card--wide .bento-name {
-    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
-  }
-  .bento-blurb {
-    color: var(--text-muted);
-    font-size: 0.96rem;
-    max-width: 44ch;
-  }
-  .bento-foot {
+  .cat-top {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .cat-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cat-tile--wide .cat-name {
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  }
+  .cat-tile :global(.cat-icon) {
+    flex: 0 0 auto;
+    color: #1D1B20;
+  }
+  .cat-blurb {
+    max-width: 44ch;
+    font-size: 0.97rem;
+  }
+  .cat-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
     margin-top: auto;
-    padding-top: 0.8rem;
+    padding-top: 0.6rem;
   }
-  .bento-count {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--cat);
+  .cat-word {
+    font-weight: 600;
   }
-  .bento-card :global(.bento-arrow) {
-    color: var(--cat);
-    transition: transform 0.2s;
-  }
-  .bento-card:hover :global(.bento-arrow) {
-    transform: translateX(4px);
+  .cat-count {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 2rem + 2vw, 3.8rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
   }
 
-  /* ---------- Closing soon timeline ---------- */
-  .timeline {
+  /* ---------- Closing soon panel and toolkit ---------- */
+  .soon-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 1rem;
+  }
+  @media (min-width: 960px) {
+    .soon-tools {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+  }
+  .soon-panel {
+    padding: 1.8rem;
+    background: var(--stone);
+    color: var(--text);
+  }
+  .soon-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+  .soon-head h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
+  }
+  .soon-head a {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .soon-list {
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  .soon-list li {
+    padding: 0.8rem 0;
+  }
+  .soon-list li + li {
+    border-top: 1px solid var(--border);
+  }
+  .soon-row {
     display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.8rem;
   }
-  .timeline li {
-    display: grid;
-    grid-template-columns: 6.8rem minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.4rem 1rem;
-    padding: 0.85rem 1.1rem;
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--cat);
-    border-radius: var(--radius-sm);
-    background: var(--surface-glass);
-  }
-  .timeline-date {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--cat);
-  }
-  .timeline-body {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .timeline-body a {
-    font-weight: 600;
+  .soon-row a {
+    font-weight: 700;
     color: var(--heading);
     text-decoration: none;
   }
-  .timeline-body a:hover {
+  .soon-row a:hover {
     text-decoration: underline;
   }
-  .timeline-label {
-    color: var(--text-muted);
-    font-size: 0.88rem;
+  .soon-bar {
+    display: block;
+    position: relative;
+    height: 10px;
+    margin-top: 0.55rem;
+    border-radius: 6px;
+    background: var(--bg);
+    overflow: hidden;
   }
-  @media (max-width: 560px) {
-    .timeline li {
-      grid-template-columns: minmax(0, 1fr) auto;
+  .soon-bar span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--fill, 50%);
+    border-radius: 6px;
+    background: var(--cat);
+    transform-origin: left;
+    animation: fill-in 1s cubic-bezier(0.16, 1, 0.3, 1) both 0.3s;
+  }
+  @keyframes fill-in {
+    from {
+      transform: scaleX(0);
     }
-    .timeline-body {
-      grid-column: 1 / -1;
-      grid-row: 2;
+  }
+  .soon-meta {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    scroll-margin-top: 0.6rem;
+  }
+  .tool-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.4rem;
+  }
+  .tool-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+  .tool-desc {
+    font-size: 0.92rem;
+  }
+  .tool--ink {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  a.tool--ink:hover {
+    color: var(--on-ink);
+  }
+  .tool--mint {
+    background: var(--mint);
+  }
+  .tool--sky {
+    background: var(--sky);
+  }
+  .tool--peach {
+    background: var(--peach);
+  }
+  @media (max-width: 420px) {
+    .tools-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -814,34 +763,6 @@ const homeSchema = [
     margin: 0;
   }
 
-  /* ---------- Tools ---------- */
-  .tool-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    text-decoration: none;
-    color: var(--text);
-  }
-  .tool-card :global(.icon) {
-    color: var(--accent);
-    margin-bottom: 0.3rem;
-  }
-  .tool-card:hover {
-    color: var(--text);
-    transform: translateY(-2px);
-    box-shadow: var(--glow);
-  }
-  .tool-name {
-    font-family: var(--font-heading);
-    font-weight: 650;
-    font-size: 1.08rem;
-    color: var(--heading);
-  }
-  .tool-desc {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-  }
-
   /* ---------- Author strip ---------- */
   .author-strip {
     display: flex;
@@ -849,26 +770,52 @@ const homeSchema = [
     align-items: center;
     justify-content: space-between;
     gap: 1.2rem 2rem;
-    padding: 1.6rem 1.6rem;
-    border-radius: var(--radius);
-    border: 1px solid transparent;
-    background:
-      linear-gradient(var(--surface), var(--surface)) padding-box,
-      linear-gradient(120deg, rgb(94 231 255 / 0.6), rgb(167 139 250 / 0.6), rgb(240 214 138 / 0.6)) border-box;
+    padding: 1.8rem;
+    border-radius: 28px;
+    background: var(--lilac);
+    color: var(--tile-text);
   }
   .author-text {
     flex: 1 1 360px;
+  }
+  .author-title {
+    margin: 0 0 0.3rem;
+    font-size: 1.3rem;
+    color: var(--tile-text);
   }
   .author-line {
     margin: 0;
     font-size: 1.05rem;
   }
   .author-line strong {
-    color: var(--heading);
+    color: var(--tile-text);
   }
   .author-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
+  }
+  .author-actions :global(.btn--outline) {
+    color: #1D1B20;
+    border-color: #1D1B20;
+  }
+  .author-actions :global(.btn--outline:hover) {
+    background: #1D1B20;
+    color: #ffffff;
+  }
+  .author-actions :global(.btn--gold) {
+    background: #1D1B20;
+    color: #ffffff;
+    border-color: #1D1B20;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile,
+    .soon-bar span {
+      animation: none;
+    }
+    a.tile:hover {
+      transform: none;
+    }
   }
 </style>

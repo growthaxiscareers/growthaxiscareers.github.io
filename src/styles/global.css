@@ -1,128 +1,135 @@
 /* Growth Axis Careers — global styles
-   Design: "dark sci-fi glow" (Nov 2026). Dark is the default theme; a light theme is
-   available through the header toggle (html[data-theme="light"]). Every colour comes
-   from the tokens below, so components only ever use var(--token). */
+   Design: "Colour Blocks" (31 Dec 2026, design option 3). Light is the default theme;
+   a dark theme is available through the header toggle (html[data-theme="dark"]).
+   White ground, near-black ink and four soft colour tiles (mint, peach, butter, sky),
+   with a lilac fifth for universities. No glows, glass, gradients or starfield.
+   Fonts: Plus Jakarta Sans (headings) and Figtree (reading text).
+   Every colour comes from the tokens below, so components only ever use var(--token). */
 
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/figtree';
 
-/* ---------- Tokens: dark (default) ---------- */
+/* ---------- Tokens: light (default) ---------- */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Accents */
-  --cyan: #5ee7ff;
-  --violet: #a78bfa;
-  --gold: #f0d68a;
-  --gold-text: #f0d68a;
-  --blue: #5b5bf0; /* filled buttons and controls (white text passes AA) */
-  --deep: #4338ca; /* hover for filled controls */
-  --light: #1f2c4d;
-  --accent: var(--cyan);
-  --accent-2: var(--violet);
-  --grad: linear-gradient(120deg, #5ee7ff 0%, #818cf8 50%, #c084fc 100%);
-  --grad-btn: linear-gradient(120deg, #0369a1 0%, #4f46e5 55%, #7c3aed 100%);
+  /* Tiles (soft fills, ink text on top) */
+  --mint: #CDEFD9;
+  --peach: #FFDCC7;
+  --butter: #FFF0A8;
+  --sky: #D4E6FF;
+  --lilac: #E6DCFF;
+  --stone: #F3F2EF;
+  --ink: #1D1B20;
+  --on-ink: #FFFFFF;
+  --tile-text: #1D1B20;
+
+  /* Old accent names kept so every component still finds a colour */
+  --cyan: #2860B0;
+  --violet: #6A45B8;
+  --gold: #8A6A00;
+  --gold-text: #7A5C00;
+  --blue: #1D1B20;
+  --deep: #000000;
+  --light: #F3F2EF;
+  --accent: #1D1B20;
+  --accent-2: #2860B0;
+  --grad: #1D1B20;
+  --grad-btn: #1D1B20;
 
   /* Surfaces and text */
-  --bg: #050912;
-  --bg-soft: #0a1120;
-  --surface: #0d1628;
-  --surface-glass: rgb(15 24 44 / 0.66);
-  --border: #1d2a47;
-  --border-strong: #2c3d63;
-  --text: #e4eaf6;
-  --text-muted: #9cabc7;
-  --heading: #f5f8ff;
-  --link: #5ee7ff;
-  --link-hover: #b3f4ff;
-  --focus: #5ee7ff;
+  --bg: #FFFFFF;
+  --bg-soft: #F3F2EF;
+  --surface: #FFFFFF;
+  --surface-glass: #FFFFFF;
+  --border: #E4E2DD;
+  --border-strong: #C9C6BF;
+  --text: #1D1B20;
+  --text-muted: #55525C;
+  --heading: #1D1B20;
+  --link: #1E5AA8;
+  --link-hover: #1D1B20;
+  --focus: #1E5AA8;
 
-  --tag-bg: rgb(94 231 255 / 0.1);
-  --tag-text: #a5f3ff;
-  --tag-border: rgb(94 231 255 / 0.25);
+  --tag-bg: #F3F2EF;
+  --tag-text: #1D1B20;
+  --tag-border: #E4E2DD;
 
-  --badge-open-bg: rgb(94 231 255 / 0.12);
-  --badge-open-text: #a5f3ff;
-  --badge-soon-bg: #f0d68a;
-  --badge-soon-text: #1a1406;
-  --badge-lastday-bg: #e5484d;
+  --badge-open-bg: #CDEFD9;
+  --badge-open-text: #14492C;
+  --badge-soon-bg: #FFF0A8;
+  --badge-soon-text: #4A3A00;
+  --badge-lastday-bg: #B3261E;
   --badge-lastday-text: #ffffff;
-  --badge-closed-bg: #1c2438;
-  --badge-closed-text: #a9b4c8;
+  --badge-closed-bg: #F3F2EF;
+  --badge-closed-text: #55525C;
 
-  --footer-bg: #03060d;
-  --footer-text: #c9d3e6;
+  --footer-bg: #1D1B20;
+  --footer-text: #E9E7E2;
 
-  --glow: 0 0 0 1px rgb(94 231 255 / 0.35), 0 10px 40px -10px rgb(94 231 255 / 0.45);
-  --glow-violet: 0 0 0 1px rgb(167 139 250 / 0.35), 0 10px 40px -10px rgb(167 139 250 / 0.45);
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 30px -18px rgb(0 0 0 / 0.8);
-  --radius: 16px;
-  --radius-sm: 10px;
+  --glow: none;
+  --glow-violet: none;
+  --shadow: none;
+  --radius: 24px;
+  --radius-sm: 14px;
 
-  --bg-glow-1: rgb(56 189 248 / 0.16);
-  --bg-glow-2: rgb(139 92 246 / 0.16);
-  --bg-grid: rgb(120 150 220 / 0.07);
-  --stars: 1;
+  --bg-glow-1: transparent;
+  --bg-glow-2: transparent;
+  --bg-grid: transparent;
+  --stars: 0;
 
-  --font-heading: 'Space Grotesk Variable', 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-heading: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', Figtree, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-body);
 
   --measure: 70ch;
   --container: 1180px;
   --gutter: 16px;
 }
 
-/* ---------- Tokens: light ---------- */
-:root[data-theme='light'] {
-  color-scheme: light;
+/* ---------- Tokens: dark (the same tiles at night) ---------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
 
-  --cyan: #0e7490;
-  --violet: #6d28d9;
-  --gold: #c9a84c;
-  --gold-text: #7a5f14;
-  --blue: #4f46e5;
-  --deep: #3730a3;
-  --light: #e3e9f6;
-  --grad: linear-gradient(120deg, #0e7490 0%, #4f46e5 55%, #7c3aed 100%);
+  --stone: #26242B;
+  --ink: #F4F2EE;
+  --on-ink: #17161A;
+  --tile-text: #1D1B20;
 
-  --bg: #f4f7fd;
-  --bg-soft: #eaf0fa;
-  --surface: #ffffff;
-  --surface-glass: rgb(255 255 255 / 0.78);
-  --border: #d8e0f0;
-  --border-strong: #b9c6e0;
-  --text: #111a2e;
-  --text-muted: #4a5875;
-  --heading: #0a1124;
-  --link: #0e6f8a;
-  --link-hover: #4338ca;
-  --focus: #4f46e5;
+  --cyan: #9CC3FF;
+  --violet: #C7B5FF;
+  --gold: #FFE270;
+  --gold-text: #FFE270;
+  --blue: #F4F2EE;
+  --deep: #FFFFFF;
+  --light: #26242B;
+  --accent: #F4F2EE;
+  --accent-2: #9CC3FF;
+  --grad: #F4F2EE;
+  --grad-btn: #F4F2EE;
 
-  --tag-bg: #e3f4fa;
-  --tag-text: #0b4f63;
-  --tag-border: #bfe3ef;
+  --bg: #17161A;
+  --bg-soft: #1F1E23;
+  --surface: #1F1E23;
+  --surface-glass: #1F1E23;
+  --border: #34323A;
+  --border-strong: #4A4752;
+  --text: #EDEBE6;
+  --text-muted: #B9B5BF;
+  --heading: #FFFFFF;
+  --link: #9CC3FF;
+  --link-hover: #FFFFFF;
+  --focus: #9CC3FF;
 
-  --badge-open-bg: #dff3fa;
-  --badge-open-text: #0b4f63;
-  --badge-soon-bg: #c9a84c;
-  --badge-soon-text: #1a1406;
-  --badge-lastday-bg: #b3261e;
-  --badge-closed-bg: #e6eaf2;
-  --badge-closed-text: #3f4a5c;
+  --tag-bg: #26242B;
+  --tag-text: #EDEBE6;
+  --tag-border: #34323A;
 
-  --footer-bg: #0a1124;
-  --footer-text: #d6deee;
+  --badge-closed-bg: #26242B;
+  --badge-closed-text: #B9B5BF;
 
-  --glow: 0 0 0 1px rgb(79 70 229 / 0.35), 0 12px 32px -14px rgb(79 70 229 / 0.4);
-  --glow-violet: 0 0 0 1px rgb(109 40 217 / 0.3), 0 12px 32px -14px rgb(109 40 217 / 0.35);
-  --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 28px -16px rgb(15 23 42 / 0.25);
-
-  --bg-glow-1: rgb(14 165 233 / 0.12);
-  --bg-glow-2: rgb(124 58 237 / 0.1);
-  --bg-grid: rgb(79 70 229 / 0.06);
-  --stars: 0;
+  --footer-bg: #0F0E11;
+  --footer-text: #D9D6D0;
 }
 
 /* ---------- Reset and base ---------- */
@@ -360,8 +367,7 @@ code {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--cat, var(--accent));
 }
 .kicker::before {
@@ -534,7 +540,7 @@ a.tag:hover {
   font-family: var(--font-mono);
   font-size: 0.74em;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   line-height: 1.6;
   white-space: nowrap;
 }
@@ -561,36 +567,17 @@ a.tag:hover {
 }
 
 /* Category accents: each section has its own neon */
-.cat-careers {
-  --cat: #5ee7ff;
-}
-.cat-opportunities {
-  --cat: #f0d68a;
-}
-.cat-courses {
-  --cat: #6ee7b7;
-}
-.cat-countries {
-  --cat: #c4b5fd;
-}
-.cat-universities {
-  --cat: #fda4af;
-}
-:root[data-theme='light'] .cat-careers {
-  --cat: #0e7490;
-}
-:root[data-theme='light'] .cat-opportunities {
-  --cat: #8a6a12;
-}
-:root[data-theme='light'] .cat-courses {
-  --cat: #047857;
-}
-:root[data-theme='light'] .cat-countries {
-  --cat: #6d28d9;
-}
-:root[data-theme='light'] .cat-universities {
-  --cat: #be123c;
-}
+/* Category colours: --cat is a strong ink for text and lines, --cat-soft the tile fill */
+.cat-careers { --cat: #1E7A4C; --cat-soft: var(--mint); }
+.cat-opportunities { --cat: #B4541A; --cat-soft: var(--peach); }
+.cat-courses { --cat: #7A5C00; --cat-soft: var(--butter); }
+.cat-countries { --cat: #2860B0; --cat-soft: var(--sky); }
+.cat-universities { --cat: #6A45B8; --cat-soft: var(--lilac); }
+:root[data-theme='dark'] .cat-careers { --cat: #8FE0B0; }
+:root[data-theme='dark'] .cat-opportunities { --cat: #FFB48A; }
+:root[data-theme='dark'] .cat-courses { --cat: #FFE270; }
+:root[data-theme='dark'] .cat-countries { --cat: #9CC3FF; }
+:root[data-theme='dark'] .cat-universities { --cat: #C7B5FF; }
 
 /* ---------- Grids ---------- */
 
@@ -719,8 +706,7 @@ html:not(.js) .js-only {
 .suggest-group {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -782,8 +768,7 @@ html:not(.js) .js-only {
   font-family: var(--font-mono);
   font-weight: 500;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
   font-size: 0.72rem;
 }
 .cat-chip:hover {
@@ -918,8 +903,7 @@ html:not(.js) .js-only {
   font-size: 0.72rem;
   font-weight: 500;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
 }
 .tag-group dd {
   margin: 0;
@@ -966,4 +950,139 @@ input[type='radio'] {
   .site-footer {
     display: none !important;
   }
+}
+
+
+/* ============================================================
+   Colour Blocks overrides (31 Dec 2026). These sit last so they win
+   over the older glow and glass rules above. Kept in one place so the
+   look can be read and changed here.
+   ============================================================ */
+body::before,
+body::after { content: none !important; display: none !important; }
+body { background: var(--bg); }
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.025em; }
+h1 { letter-spacing: -0.035em; }
+::selection { background: var(--butter); color: var(--tile-text); }
+
+.kicker {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+.kicker::before { content: none !important; display: none !important; }
+.grad-text {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+thead th { background: var(--stone); }
+hr { background: var(--border); }
+
+.page-hero {
+  background: color-mix(in srgb, var(--cat-soft, var(--butter)) 100%, transparent);
+  border-bottom: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.page-hero::after { content: none !important; display: none !important; }
+/* Text on a soft tile is always dark ink, in both themes */
+.page-hero {
+  --text: #1D1B20;
+  --text-muted: #45424C;
+  --heading: #1D1B20;
+  --link: #1D1B20;
+  --link-hover: #000000;
+  color: var(--text);
+}
+
+.btn {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.btn--outline:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+}
+.btn--gold,
+.btn--gold:hover {
+  background: var(--butter);
+  color: var(--tile-text);
+  border-color: var(--butter);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.card:hover { border-color: var(--ink); box-shadow: none; }
+
+.tag {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border-color: var(--tag-border);
+  font-weight: 600;
+}
+.badge { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; text-transform: none; }
+
+.tool-callout {
+  background: var(--sky);
+  color: var(--tile-text);
+  border: 0;
+  box-shadow: none;
+}
+.tool-callout:hover { box-shadow: none; transform: translateY(-2px); }
+.tool-callout strong, .tool-callout .icon { color: var(--tile-text); }
+
+.post-card { border-radius: var(--radius); }
+.post-card::before {
+  background: var(--cat-soft, var(--stone));
+  height: 8px;
+  opacity: 1;
+}
+.post-card:hover { box-shadow: none; border-color: var(--ink); }
+.cat-chip {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 700;
+  background: var(--cat-soft, var(--stone));
+  color: var(--tile-text);
+  border-color: transparent;
+  padding: 0.15em 0.65em;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.cat-chip:hover { color: var(--tile-text); }
+
+.note { border-radius: var(--radius-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .tool-callout:hover { transform: none; }
 }

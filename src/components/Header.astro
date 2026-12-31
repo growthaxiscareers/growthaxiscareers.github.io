@@ -24,17 +24,12 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
           <>
             <svg class="brand-glyph" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
               <!-- Logo "Steps up" (chosen by Madan, 25 Dec 2026): three rising steps and a dot arriving at the top. -->
-              <defs>
-                <linearGradient id="gac-glyph" x1="0" y1="1" x2="1" y2="0">
-                  <stop offset="0" style="stop-color: var(--cyan)" />
-                  <stop offset="1" style="stop-color: var(--violet)" />
-                </linearGradient>
-              </defs>
+              <!-- Colour Blocks colours (31 Dec 2026): the steps take the site's tile colours, the dot the ink. -->
               <path d="M6 33h28" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.55" />
-              <rect x="8" y="23" width="7" height="7" rx="2" fill="url(#gac-glyph)" opacity="0.55" />
-              <rect x="17" y="17" width="7" height="13" rx="2" fill="url(#gac-glyph)" opacity="0.8" />
-              <rect x="26" y="11" width="7" height="19" rx="2" fill="url(#gac-glyph)" />
-              <circle class="brand-glyph-dot" cx="29.5" cy="5.5" r="2.8" fill="url(#gac-glyph)" />
+              <rect x="8" y="23" width="7" height="7" rx="2" style="fill: #7CCFA0" />
+              <rect x="17" y="17" width="7" height="13" rx="2" style="fill: #FF9F6B" />
+              <rect x="26" y="11" width="7" height="19" rx="2" style="fill: #7FB2F0" />
+              <circle class="brand-glyph-dot" cx="29.5" cy="5.5" r="2.8" style="fill: currentColor" />
             </svg>
             <span class="wordmark">
               <span class="wordmark-name">{site.name}</span>
@@ -134,7 +129,7 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
       b.setAttribute('aria-pressed', String(light));
     });
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = light ? '#f4f7fd' : '#050912';
+    if (meta) meta.content = light ? '#ffffff' : '#17161a';
   };
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -149,23 +144,6 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
     }),
   );
   syncThemeButtons();
-  // No saved choice: keep following the device if it switches between light and dark while the page is open.
-  try {
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-      let saved: string | null = null;
-      try {
-        saved = localStorage.getItem('fp-theme');
-      } catch (err) {
-        /* storage blocked */
-      }
-      if (saved === 'light' || saved === 'dark') return;
-      root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
-      syncThemeButtons();
-    });
-  } catch (e) {
-    /* older browsers: the theme set on load stays */
-  }
-
   // Mobile menu toggle. Without JavaScript the menu is always shown (see <noscript> CSS).
   const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
   const nav = document.querySelector<HTMLElement>('[data-main-nav]');
@@ -200,9 +178,7 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
   .site-header {
     position: relative;
     z-index: 20;
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
   }
   .site-header::after {
@@ -212,8 +188,8 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
     right: 0;
     bottom: -1px;
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, var(--cyan) 30%, var(--violet) 70%, transparent 100%);
-    opacity: 0.55;
+    background: transparent;
+    opacity: 0;
   }
   @media (min-width: 800px) {
     .site-header {
@@ -287,10 +263,10 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
     color: var(--heading);
   }
   .wordmark-by {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0;
     color: var(--text-muted);
     margin-top: 0.25rem;
     white-space: nowrap;
@@ -353,8 +329,8 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
     margin: 3px;
     border: 0;
     border-radius: 50%;
-    background: var(--grad-btn);
-    color: #fff;
+    background: var(--ink);
+    color: var(--on-ink);
     cursor: pointer;
     transition: box-shadow 0.2s;
   }
@@ -378,8 +354,8 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
     min-height: 42px;
     padding: 0 0.55rem;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    border-radius: 999px;
+    background: var(--surface);
     color: var(--text);
     font: inherit;
     font-size: 0.92rem;
@@ -505,10 +481,8 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
     padding: 0.4rem 0.9rem;
     border-radius: 12px;
     border: 1px solid transparent;
-    background:
-      linear-gradient(var(--surface), var(--surface)) padding-box,
-      linear-gradient(120deg, #f6e3a6, #c9a84c) border-box;
-    color: var(--heading);
+    background: var(--butter);
+    color: #1D1B20;
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: 0.95rem;
@@ -593,7 +567,6 @@ const isHome = currentPath === '/' || currentPath === '/index.html';
       background: var(--grad);
       transform: scaleX(0);
       transition: transform 0.2s;
-      box-shadow: 0 0 10px rgb(94 231 255 / 0.6);
     }
     .nav-list a:hover,
     .nav-list a[aria-current='page'] {
